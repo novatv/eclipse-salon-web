@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclipse Luxury Beauty Salon · Peluquería, barbería y estética en Deusto, Bilbao</title>
+<meta name="description" content="Salón unisex en Deusto, Bilbao: color y balayage, botox y repolarización capilar, barbería premium, pestañas pelo a pelo, cejas, manicura, pedicura, masajes y maderoterapia. Reserva tu cita online.">
+<meta property="og:title" content="Eclipse Luxury Beauty Salon · Bilbao">
+<meta property="og:description" content="Hair · Barber · Beauty · Spa en Deusto, Bilbao. Reserva tu cita.">
+<meta property="og:image" content="assets/salon.webp">
+<meta name="theme-color" content="#0c0a08">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Eclipse Luxury Beauty Salon","image":"https://eclipsesalon.es/assets/salon.webp",
+ "telephone":"+34747421853","url":"https://eclipsesalon.es/",
+ "address":{"@type":"PostalAddress","streetAddress":"Av. Lehendakari Aguirre 11","addressLocality":"Bilbao","postalCode":"48014","addressRegion":"Bizkaia","addressCountry":"ES"},
+ "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"20:00"}],
+ "sameAs":["https://www.instagram.com/eclipseluxurysalon/"]}
+</script>
+<style>
+  :root{
+    --ink:#0c0a08; --ink-2:#14110d; --ink-3:#1c1813; --line:rgba(232,200,140,.16);
+    --ivory:#f4ecdf; --muted:#b3a691; --gold:#d8ad5c; --gold-2:#f1cf86; --ember:#e8590c;
+    --serif:"Bodoni Moda",Didot,"Times New Roman",serif; --sans:Figtree,system-ui,sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  ::selection{background:var(--gold);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(1200px,90vw);margin-inline:auto}
+  .eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02}
+  h2{font-size:clamp(2.6rem,5.6vw,4.8rem);margin:.3em 0 .35em}
+  h2 em,h1 em{font-style:italic;color:var(--gold-2)}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:520px}
+
+  .btn{display:inline-flex;align-items:center;gap:.7em;padding:1.05em 1.9em;border-radius:999px;border:0;cursor:pointer;font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;transition:transform .5s var(--ease),background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--ink)}
+  .btn-line{border:1px solid rgba(241,207,134,.45);color:var(--gold-2);background:none}
+  .btn-line:hover{border-color:var(--gold-2)}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .5s var(--ease),border-color .5s var(--ease);border-bottom:1px solid transparent}
+  nav.solid{background:rgba(12,10,8,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+  nav .brand img{height:58px;width:auto}
+  nav ul{display:flex;gap:36px;list-style:none;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  nav ul a{transition:color .3s}
+  nav ul a:hover{color:var(--gold-2)}
+  nav .btn{padding:.85em 1.4em}
+
+  /* HERO */
+  .hero{min-height:100svh;display:grid;align-items:center;padding:120px 0 70px;position:relative;isolation:isolate;overflow:hidden}
+  .hero::before{content:"";position:absolute;z-index:-1;width:900px;height:900px;right:-260px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.16),rgba(216,173,92,.08) 40%,transparent 68%)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  .hero .orb{margin-bottom:70px}
+  .hero h1{font-size:clamp(3.2rem,7.4vw,6.8rem);margin:.28em 0 .3em}
+  .hero .lead{margin-bottom:36px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .facts{display:flex;gap:38px;margin-top:54px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .facts b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--gold-2);line-height:1}
+  .facts span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  /* Marco eclipse: foto en círculo con anillo y destello */
+  .orb{position:relative;aspect-ratio:1;max-width:520px;justify-self:end;width:100%}
+  .orb .ring{position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(241,207,134,.35)}
+  .orb .ring::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold-2);top:50%;left:-5px;box-shadow:0 0 18px 4px rgba(241,207,134,.55)}
+  .orb .ring{animation:spin 26s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .slides{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--ink-3)}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--ease)}
+  .slide.on{opacity:1}
+  .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s linear}
+  .slide.on img{transform:scale(1)}
+  .slide-ui{position:absolute;left:50%;bottom:-74px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+  .slide-cap{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--gold-2)}
+  .slide-nav{display:flex;align-items:center;gap:14px}
+  .sbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ivory);font-size:1.2rem;line-height:1;cursor:pointer;transition:border-color .3s}
+  .sbtn:hover{border-color:var(--gold-2)}
+  .dots{display:flex;gap:8px}
+  .dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(244,236,223,.25);cursor:pointer;transition:width .4s var(--ease),background .3s}
+  .dots button[aria-current="true"]{width:26px;background:var(--gold)}
+
+  /* SERVICIOS */
+  section{padding:130px 0}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:60px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+  .tabs button{background:none;border:1px solid var(--line);border-radius:999px;padding:.7em 1.3em;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .3s var(--ease)}
+  .tabs button[aria-selected="true"]{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+  .menu{display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px}
+  .item{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+  .item h3{font-size:1.6rem}
+  .item p{grid-column:1/-1;color:var(--muted);font-size:.95rem;max-width:520px}
+  .item .tag{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:.35em .8em;white-space:nowrap}
+  .item a.book{grid-column:1/-1;justify-self:start;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);margin-top:4px;border-bottom:1px solid transparent;transition:border-color .3s}
+  .item a.book:hover{border-color:var(--gold-2)}
+  .menu[hidden]{display:none}
+
+  /* SELLO / MARCAS */
+  .seal{background:var(--ink-2);border-block:1px solid var(--line);padding:90px 0}
+  .seal .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
+  .seal h3{font-size:1.5rem;margin:14px 0 8px}
+  .seal p{color:var(--muted);font-size:.95rem}
+  .seal .n{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.1rem}
+
+  /* EXPERIENCIA */
+  .exp .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+  .stack{position:relative;aspect-ratio:4/5}
+  .stack img{position:absolute;object-fit:cover;border-radius:999px 999px 18px 18px}
+  .stack .a{width:62%;height:86%;left:0;top:0}
+  .stack .b{width:50%;height:62%;right:0;bottom:0;border:6px solid var(--ink)}
+  .perks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;margin-top:36px}
+  .perks li{padding-left:22px;position:relative;color:var(--ivory)}
+  .perks li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .perks small{display:block;color:var(--muted);font-size:.88rem}
+
+  /* RESERVA */
+  #reserva{background:linear-gradient(180deg,var(--ink),var(--ink-2))}
+  .book-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+  .steps{list-style:none;margin-top:36px;display:grid;gap:18px;counter-reset:s}
+  .steps li{counter-increment:s;display:flex;gap:16px;align-items:baseline;color:var(--muted)}
+  .steps li::before{content:"0" counter(s);font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.3rem}
+  form.card{background:var(--ink-3);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,44px)}
+  .field{margin-bottom:22px}
+  .field>span,.legend{display:block;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  input,select,textarea{width:100%;background:var(--ink);border:1px solid rgba(244,236,223,.14);border-radius:12px;padding:.9em 1em;font-size:1rem;transition:border-color .3s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  input::placeholder,textarea::placeholder{color:#6f665a}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  input[type=date]{color-scheme:dark}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+  .slots button{background:var(--ink);border:1px solid rgba(244,236,223,.14);border-radius:10px;padding:.65em 0;font-size:.92rem;cursor:pointer;transition:all .25s var(--ease)}
+  .slots button:hover{border-color:var(--gold)}
+  .slots button[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+  .slots .note{grid-column:1/-1;color:var(--muted);font-size:.9rem}
+  .msg{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:.95rem;display:none}
+  .msg.ok{display:block;background:rgba(216,173,92,.14);color:var(--gold-2)}
+  .msg.err{display:block;background:rgba(232,89,12,.16);color:#ffb08a}
+  form.card .btn{width:100%;justify-content:center;margin-top:6px}
+  form.card .btn:disabled{opacity:.6;cursor:wait}
+  .fine{color:var(--muted);font-size:.82rem;margin-top:14px;text-align:center}
+
+  /* CONTACTO */
+  .contact{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+  .contact a,.contact div{background:var(--ink-2);border:1px solid var(--line);border-radius:22px;padding:32px 28px;transition:border-color .4s var(--ease),transform .5s var(--ease)}
+  .contact a:hover{border-color:rgba(241,207,134,.5);transform:translateY(-4px)}
+  .contact h3{font-size:1.5rem;margin:12px 0 8px}
+  .contact p{color:var(--muted)}
+  .contact .go{display:inline-block;margin-top:16px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2)}
+  .hours{list-style:none;margin-top:6px}
+  .hours li{display:flex;justify-content:space-between;color:var(--muted);padding:4px 0;border-bottom:1px dashed var(--line)}
+  .hours li b{font-weight:500;color:var(--ivory)}
+
+
+  /* OFERTA UÑAS */
+  .offer{padding:110px 0;background:radial-gradient(120% 90% at 85% 0%,rgba(232,89,12,.14),transparent 60%),var(--ink-2);border-top:1px solid var(--line)}
+  .offer .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+  .badge{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:var(--gold-2);border-radius:999px;padding:.5em 1em}
+  .prices{list-style:none;border-top:1px solid var(--line)}
+  .prices li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .prices h3{font-size:1.45rem}
+  .prices .eur{font-family:var(--serif);font-size:2rem;color:var(--gold-2);line-height:1}
+  .prices small{grid-column:1/-1;color:var(--muted);font-size:.92rem}
+  .gift{margin-top:30px;padding:22px 24px;border:1px dashed rgba(241,207,134,.45);border-radius:18px;color:var(--ivory)}
+  .gift b{color:var(--gold-2);font-weight:500}
+  .nail-img{width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 18px 18px;margin-top:36px}
+  .hero-chip{display:inline-flex;gap:.6em;align-items:center;margin-bottom:22px;font-size:.78rem;color:var(--gold-2);border:1px solid var(--line);border-radius:999px;padding:.5em 1em;transition:border-color .3s}
+  .hero-chip:hover{border-color:var(--gold-2)}
+  @media (max-width:920px){.offer .wrap{grid-template-columns:1fr;gap:40px}}
+
+  footer{border-top:1px solid var(--line);padding:50px 0 34px;color:var(--muted);font-size:.86rem}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  footer img{height:64px;width:auto}
+  footer nav{position:static;border:0;background:none}
+  footer .links{display:flex;gap:24px;flex-wrap:wrap}
+  footer .links a:hover{color:var(--gold-2)}
+
+  .wa{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#1faa59;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .4s var(--ease)}
+  .wa:hover{transform:scale(1.07)}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:920px){
+    nav ul{display:none}
+    .hero .wrap,.exp .wrap,.book-grid{grid-template-columns:1fr;gap:50px}
+    .orb{justify-self:center;max-width:420px;margin-bottom:80px}
+    .menu{grid-template-columns:1fr}
+    .seal .wrap,.contact{grid-template-columns:1fr}
+    .stack{max-width:440px}
+    section{padding:90px 0}
+  }
+  @media (max-width:520px){ .row2,.perks{grid-template-columns:1fr} nav .brand img{height:46px} }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Principal">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Eclipse Luxury Beauty Salon, inicio"><img src="assets/logo.webp" alt="Eclipse Luxury Beauty Salon"></a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#oferta">Oferta uñas</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#reserva">Reserva</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#reserva" class="btn btn-gold">Pide tu cita</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <a href="#oferta" class="hero-chip">💅 Oferta de apertura en uñas · desde 15€ →</a>
+      <p class="eyebrow">Hair · Barber · Beauty · Spa — Deusto, Bilbao</p>
+      <h1>Tu cabello,<br>tu <em>mejor accesorio.</em></h1>
+      <p class="lead">Salón unisex de belleza y bienestar personalizado. Color que cuida, barbería premium y rituales de estética, todo bajo la firma Eclipse.</p>
+      <div class="cta">
+        <a href="#reserva" class="btn btn-gold">Reservar cita →</a>
+        <a href="https://wa.me/34747421853" target="_blank" rel="noopener" class="btn btn-line">WhatsApp</a>
+      </div>
+      <div class="facts">
+        <div><b>11+</b><span>Años de oficio</span></div>
+        <div><b>Lun–Sáb</b><span>09:00 — 20:00</span></div>
+        <div><b>Unisex</b><span>Mujer · Hombre · Niños</span></div>
+      </div>
+    </div>
+    <div class="orb" role="region" aria-roledescription="carrusel" aria-label="Nuestros servicios">
+      <span class="ring" aria-hidden="true"></span>
+      <div class="slides">
+        <figure class="slide on"><img src="assets/color.webp" alt="Melena castaña con ondas y brillo" fetchpriority="high"></figure>
+        <figure class="slide"><img src="assets/styling.webp" alt="Corte de pelo en el salón" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/nails.webp" alt="Manicura semipermanente en negro y carey" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/barber.webp" alt="Perfilado de barba a navaja" loading="lazy" style="object-position:40% 50%"></figure>
+        <figure class="slide"><img src="assets/salon.webp" alt="Interior del salón Eclipse" loading="lazy"></figure>
+      </div>
+      <div class="slide-ui">
+        <a class="slide-cap" id="slideCap" href="#servicios">Color y balayage</a>
+        <div class="slide-nav">
+          <button type="button" class="sbtn" id="sPrev" aria-label="Foto anterior">‹</button>
+          <div class="dots" id="dots"></div>
+          <button type="button" class="sbtn" id="sNext" aria-label="Foto siguiente">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow reveal">Carta de servicios</p>
+        <h2 class="reveal" style="--d:.08s">Todo en <em>un solo lugar</em></h2>
+      </div>
+      <p class="lead reveal" style="--d:.16s">Uno de los salones más completos de Bilbao. Elige tu servicio y lo dejamos preparado en la reserva.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Categorías">
+      <button role="tab" aria-selected="true" aria-controls="m-cabello" id="t-cabello">Cabello</button>
+      <button role="tab" aria-selected="false" aria-controls="m-barberia" id="t-barberia">Barbería</button>
+      <button role="tab" aria-selected="false" aria-controls="m-estetica" id="t-estetica">Estética</button>
+      <button role="tab" aria-selected="false" aria-controls="m-spa" id="t-spa">Spa y cuerpo</button>
+    </div>
+
+    <div class="menu" id="m-cabello" role="tabpanel" aria-labelledby="t-cabello">
+      <div class="item"><h3>Color y mechas</h3><span class="tag">Tintes veganos</span><p>Babylights, balayage, técnica de color en raíz, brillos y matiz. Coloración Color My Organic, que nutre mientras tiñe.</p><a class="book" href="#reserva" data-s="Color y mechas">Reservar →</a></div>
+      <div class="item"><h3>Corrección de color</h3><span class="tag">Decoloración cuidada</span><p>Decoloración y tintes que hidratan, nutren y protegen la hebra. Recuperamos el tono que buscas sin castigar el cabello.</p><a class="book" href="#reserva" data-s="Corrección de color">Reservar →</a></div>
+      <div class="item"><h3>Repolarización botánica</h3><span class="tag">Santinique</span><p>Reconstrucción capilar que devuelve proteínas e hidratación: elasticidad, suavidad y cuerpo desde dentro.</p><a class="book" href="#reserva" data-s="Repolarización botánica">Reservar →</a></div>
+      <div class="item"><h3>Botox y reconstrucción</h3><span class="tag">Tratamiento</span><p>Botox capilar, reparación, nutrición e hidratación profunda para cabellos secos o sin brillo.</p><a class="book" href="#reserva" data-s="Botox / reconstrucción capilar">Reservar →</a></div>
+      <div class="item"><h3>Alisados naturales</h3><span class="tag">Antifrizz</span><p>Alisados y tratamientos antifrizz de base natural, con keratina, para un liso con movimiento y brillo.</p><a class="book" href="#reserva" data-s="Alisado / antifrizz">Reservar →</a></div>
+      <div class="item"><h3>Corte y peinado</h3><span class="tag">Mujer</span><p>Cortes, cambios de look y peinados de evento. Te asesoramos según tu rostro y tu rutina.</p><a class="book" href="#reserva" data-s="Corte y peinado">Reservar →</a></div>
+      <div class="item"><h3>Spa capilar japonés</h3><span class="tag">Ritual</span><p>Ritual de purificación, masaje y brillo para el cuero cabelludo y la fibra.</p><a class="book" href="#reserva" data-s="Spa capilar japonés">Reservar →</a></div>
+    </div>
+
+    <div class="menu" id="m-barberia" role="tabpanel" aria-labelledby="t-barberia" hidden>
+      <div class="item"><h3>Corte + lavado</h3><span class="tag">Con bebida</span><p>Corte clásico, moderno o a tijera, degradados limpios y textura natural. Incluye lavado y bebida de cortesía.</p><a class="book" href="#reserva" data-s="Barbería: corte + lavado">Reservar →</a></div>
+      <div class="item"><h3>Barba</h3><span class="tag">Navaja</span><p>Perfilado y arreglo de barba, afeitado a navaja e hidratación profunda.</p><a class="book" href="#reserva" data-s="Barbería: barba">Reservar →</a></div>
+      <div class="item"><h3>Coloración masculina</h3><span class="tag">Con cita</span><p>Color y cobertura de canas para cabello y barba.</p><a class="book" href="#reserva" data-s="Barbería: coloración">Reservar →</a></div>
+      <div class="item"><h3>Niños y bebés</h3><span class="tag">Con cita</span><p>Corte para los más pequeños, con calma y paciencia.</p><a class="book" href="#reserva" data-s="Barbería: niños y bebés">Reservar →</a></div>
+    </div>
+
+    <div class="menu" id="m-estetica" role="tabpanel" aria-labelledby="t-estetica" hidden>
+      <div class="item"><h3>Pestañas pelo a pelo</h3><span class="tag">Extensiones</span><p>Una mirada más definida y natural, para olvidarte del rímel.</p><a class="book" href="#reserva" data-s="Extensiones de pestañas">Reservar →</a></div>
+      <div class="item"><h3>Cejas</h3><span class="tag">Henna</span><p>Diseño de cejas con henna, tinte y laminado.</p><a class="book" href="#reserva" data-s="Cejas">Reservar →</a></div>
+      <div class="item"><h3>Manicura</h3><span class="tag">Manos</span><p>Manicura, gel, acrílico y nail art. Tu momento de terapia.</p><a class="book" href="#reserva" data-s="Manicura">Reservar →</a></div>
+      <div class="item"><h3>Pedicura</h3><span class="tag">Pies</span><p>Pedicura completa con esmaltado normal o semipermanente, para unos pies cuidados y bonitos.</p><a class="book" href="#reserva" data-s="Pedicura">Reservar →</a></div>
+      <div class="item"><h3>Depilación con cera</h3><span class="tag">Facial y corporal</span><p>Especialistas en cera, facial y corporal.</p><a class="book" href="#reserva" data-s="Depilación">Reservar →</a></div>
+      <div class="item"><h3>Faciales</h3><span class="tag">Piel</span><p>Hidratación, antiedad y limpieza profunda.</p><a class="book" href="#reserva" data-s="Facial">Reservar →</a></div>
+      <div class="item"><h3>Maquillaje</h3><span class="tag">Eventos</span><p>Social, novias y eventos.</p><a class="book" href="#reserva" data-s="Maquillaje">Reservar →</a></div>
+    </div>
+
+    <div class="menu" id="m-spa" role="tabpanel" aria-labelledby="t-spa" hidden>
+      <div class="item"><h3>Masajes</h3><span class="tag">Relax</span><p>Relajantes, terapéuticos y descontracturantes.</p><a class="book" href="#reserva" data-s="Masaje">Reservar →</a></div>
+      <div class="item"><h3>Maderoterapia</h3><span class="tag">Cuerpo</span><p>Drenaje linfático y modelado corporal.</p><a class="book" href="#reserva" data-s="Maderoterapia">Reservar →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <div>
+      <span class="badge reveal">Oferta limitada por apertura</span>
+      <h2 class="reveal" style="--d:.08s">Uñas de <em>estreno</em></h2>
+      <p class="lead reveal" style="--d:.16s">Celebramos la apertura de nuestro espacio de uñas con precios especiales. Plazas limitadas.</p>
+      <div class="cta reveal" style="--d:.3s;margin-top:28px"><a href="#reserva" class="btn btn-gold book" data-s="Manicura semipermanente (oferta)">Reservar oferta →</a></div>
+      <img class="nail-img reveal" src="assets/nails.webp" alt="Manicura semipermanente en negro y carey" loading="lazy">
+    </div>
+    <ul class="prices reveal" style="--d:.12s">
+      <li><h3>Manicura semipermanente</h3><span class="eur">25€</span><small>Incluye refuerzo, decorado, limpieza y masaje.</small></li>
+      <li><h3>Manicura tradicional</h3><span class="eur">15€</span></li>
+      <li><h3>Manos &amp; pies semipermanente</h3><span class="eur">50€</span></li>
+      <li><h3>Limpieza de manos &amp; pies</h3><span class="eur">40€</span><small>Sin esmaltar.</small></li>
+      <li><h3>Manos semipermanente estudiantes</h3><span class="eur">20€</span><small>Trae tu carnet de estudiante.</small></li>
+      <li><h3>Oferta amig@</h3><span class="eur">-50%</span><small>Paga un servicio y el de tu acompañante sale a mitad de precio.</small></li>
+    </ul>
+  </div>
+</section>
+
+<div class="seal">
+  <div class="wrap">
+    <div class="reveal"><span class="n">i.</span><h3>Cuidar antes que transformar</h3><p>Tratamientos naturales, tintes veganos y orgánicos. Un cabello sano es la inversión más inteligente.</p></div>
+    <div class="reveal" style="--d:.1s"><span class="n">ii.</span><h3>Producto profesional</h3><p>Trabajamos con Santinique y Color My Organic para que el color dure y la fibra se mantenga fuerte.</p></div>
+    <div class="reveal" style="--d:.2s"><span class="n">iii.</span><h3>Atención personalizada</h3><p>Te escuchamos antes de empezar. Cada visita se adapta a ti, a tu cabello y a tu tiempo.</p></div>
+  </div>
+</div>
+
+<section id="experiencia" class="exp">
+  <div class="wrap">
+    <div class="stack reveal" aria-hidden="true">
+      <img class="a" src="assets/salon.webp" alt="" loading="lazy">
+      <img class="b" src="assets/barber.webp" alt="" loading="lazy" style="object-position:40% 50%">
+    </div>
+    <div>
+      <p class="eyebrow reveal">La experiencia</p>
+      <h2 class="reveal" style="--d:.08s">Cada visita,<br>un <em>ritual.</em></h2>
+      <p class="lead reveal" style="--d:.16s">Entras con ganas de un cambio y sales con tu mejor versión. Profesionales expertos, producto premium y un ambiente pensado para que disfrutes cada minuto.</p>
+      <ul class="perks reveal" style="--d:.24s">
+        <li>Ambiente premium<small>Espacio íntimo y cuidado</small></li>
+        <li>Bebida de cortesía<small>Mientras te atendemos</small></li>
+        <li>Cita prioritaria<small>Reserva online en un minuto</small></li>
+        <li>Puntualidad<small>Respetamos tu tiempo</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="reserva">
+  <div class="wrap book-grid">
+    <div>
+      <p class="eyebrow reveal">Agenda</p>
+      <h2 class="reveal" style="--d:.08s">Pide tu <em>cita</em></h2>
+      <p class="lead reveal" style="--d:.16s">Elige servicio, día y hora. Tu cita queda registrada en nuestra agenda y te la confirmamos por WhatsApp en minutos.</p>
+      <ol class="steps reveal" style="--d:.24s">
+        <li>Elige servicio, día y hora.</li>
+        <li>Te confirmamos por WhatsApp.</li>
+        <li>Ven y disfruta la experiencia.</li>
+      </ol>
+    </div>
+
+    <form class="card reveal" id="book" novalidate>
+      <div class="row2">
+        <label class="field"><span>Tu nombre</span><input name="name" required autocomplete="name" placeholder="Nombre y apellido"></label>
+        <label class="field"><span>Teléfono</span><input name="phone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="6XX XXX XXX"></label>
+      </div>
+      <label class="field"><span>Servicio</span>
+        <select name="service" id="service" required>
+          <option value="">Elige un servicio</option>
+          <optgroup label="Cabello"><option>Color y mechas</option><option>Corrección de color</option><option>Repolarización botánica</option><option>Botox / reconstrucción capilar</option><option>Alisado / antifrizz</option><option>Corte y peinado</option><option>Spa capilar japonés</option></optgroup>
+          <optgroup label="Barbería"><option>Barbería: corte + lavado</option><option>Barbería: barba</option><option>Barbería: coloración</option><option>Barbería: niños y bebés</option></optgroup>
+          <optgroup label="Estética"><option>Extensiones de pestañas</option><option>Cejas</option><option>Manicura semipermanente (oferta)</option><option>Manicura tradicional (oferta)</option><option>Manos &amp; pies semipermanente (oferta)</option><option>Limpieza manos &amp; pies (oferta)</option><option>Manos semipermanente estudiantes (oferta)</option><option>Manicura</option><option>Pedicura</option><option>Depilación</option><option>Facial</option><option>Maquillaje</option></optgroup>
+          <optgroup label="Spa y cuerpo"><option>Masaje</option><option>Maderoterapia</option></optgroup>
+          <option>Otro / no estoy seguro</option>
+        </select>
+      </label>
+      <label class="field"><span>Día</span><input type="date" name="date" id="date" required></label>
+      <div class="field" role="group" aria-labelledby="lg-h"><span class="legend" id="lg-h">Hora</span><div class="slots" id="slots"><p class="note">Elige primero el día.</p></div></div>
+      <label class="field"><span>Notas (opcional)</span><textarea name="notes" rows="2" placeholder="Largo de pelo, color actual, alergias…"></textarea></label>
+      <button class="btn btn-gold" type="submit" id="send">Reservar y abrir WhatsApp</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="fine">Usamos tus datos solo para gestionar la cita.</p>
+    </form>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <p class="eyebrow reveal">Contacto</p>
+    <h2 class="reveal" style="--d:.08s">Te <em>esperamos</em></h2>
+    <div class="contact">
+      <a class="reveal" href="https://www.google.com/maps/search/?api=1&query=Av.+Lehendakari+Aguirre+11+Bilbao" target="_blank" rel="noopener">
+        <p class="eyebrow">Dónde</p><h3>Av. Lehendakari Aguirre 11</h3><p>Deusto · Bilbao</p><span class="go">Cómo llegar →</span>
+      </a>
+      <div class="reveal" style="--d:.1s">
+        <p class="eyebrow">Horario</p><h3>Lunes a sábado</h3>
+        <ul class="hours"><li>Lun – Sáb <b>09:00 – 20:00</b></li><li>Domingo <b>Cerrado</b></li></ul>
+        <p style="margin-top:10px;font-size:.9rem">Con o sin cita previa.</p>
+      </div>
+      <a class="reveal" style="--d:.2s" href="tel:+34747421853">
+        <p class="eyebrow">Habla con nosotros</p><h3>747 421 853</h3><p>Llamada o WhatsApp · @eclipseluxurysalon</p><span class="go">Llamar ahora →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.webp" alt="Eclipse Luxury Beauty Salon" loading="lazy">
+    <div class="links">
+      <a href="https://www.instagram.com/eclipseluxurysalon/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/34747421853" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="/agenda">Acceso del salón</a>
+    </div>
+    <p>© <span id="y"></span> Eclipse Luxury Beauty Salon · Bilbao</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/34747421853" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.2-.4Z"/></svg>
+</a>
+
+<script>
+const SB_URL = "https://ahncohxdxpcmfdbtfpoo.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFobmNvaHhkeHBjbWZkYnRmcG9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4ODgwMDQsImV4cCI6MjA5NTQ2NDAwNH0.mV5lFmqiDcmO_dy0Dn0p1RsUxox6AxyCuskpEuli6aY";   /* clave pública (anon) de la agenda actual */
+const WA = "34747421853";
+const SLOTS = ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30"];
+
+document.getElementById("y").textContent = new Date().getFullYear();
+
+/* Pestañas de servicios */
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+tabs.forEach(t => t.addEventListener("click", () => {
+  tabs.forEach(x => { x.setAttribute("aria-selected", x === t); document.getElementById(x.getAttribute("aria-controls")).hidden = x !== t; });
+}));
+document.querySelector('[role="tablist"]').addEventListener("keydown", e => {
+  const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const n = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : -1;
+  if (n > -1) { tabs[n].focus(); tabs[n].click(); }
+});
+
+/* "Reservar →" deja el servicio elegido */
+const svc = document.getElementById("service");
+document.querySelectorAll("a.book").forEach(a => a.addEventListener("click", () => { svc.value = a.dataset.s; }));
+
+/* Fecha: desde hoy, sin domingos; horas como botones */
+const date = document.getElementById("date"), slots = document.getElementById("slots");
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+date.min = iso(new Date());
+let hour = "";
+function renderSlots() {
+  hour = "";
+  if (!date.value) { slots.innerHTML = '<p class="note">Elige primero el día.</p>'; return; }
+  const d = new Date(date.value + "T12:00");
+  if (d.getDay() === 0) { slots.innerHTML = '<p class="note">Los domingos estamos cerrados. Elige otro día.</p>'; return; }
+  const now = new Date(), today = date.value === iso(now);
+  const free = SLOTS.filter(s => !today || new Date(date.value + "T" + s) > new Date(now.getTime() + 30 * 6e4));
+  slots.innerHTML = free.length
+    ? free.map(s => `<button type="button" aria-pressed="false">${s}</button>`).join("")
+    : '<p class="note">Hoy ya no quedan horas. Elige otro día.</p>';
+}
+date.addEventListener("change", renderSlots);
+slots.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  slots.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  hour = b.textContent;
+});
+
+/* Envío: guarda en la agenda y abre WhatsApp */
+const form = document.getElementById("book"), msg = document.getElementById("msg"), send = document.getElementById("send");
+const say = (t, ok) => { msg.textContent = t; msg.className = "msg " + (ok ? "ok" : "err"); };
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(form));
+  if (!f.name.trim() || !f.phone.trim() || !f.service || !f.date || !hour)
+    return say("Completa nombre, teléfono, servicio, día y hora.", false);
+  const nice = new Date(f.date + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+  const text = `Hola Eclipse ✨ Quiero reservar:\n• ${f.service}\n• ${nice} a las ${hour}\n• ${f.name.trim()} · ${f.phone.trim()}` + (f.notes.trim() ? `\n• Notas: ${f.notes.trim()}` : "");
+  const wa = window.open("about:blank", "_blank");
+  send.disabled = true; send.textContent = "Reservando…";
+  let saved = false;
+  try {
+    const r = await fetch(SB_URL + "/rest/v1/appointments", {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ name: f.name.trim(), phone: f.phone.trim() || null, service: f.service, appointment_date: f.date, appointment_time: hour, notes: f.notes.trim() || null })
+    });
+    saved = r.ok;
+  } catch (err) { saved = false; }
+  const url = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  if (wa) wa.location = url; else location.href = url;
+  say(saved ? "¡Cita registrada! Termina de enviar el mensaje de WhatsApp para confirmarla." : "No hemos podido guardarla en la agenda, pero te abrimos WhatsApp para confirmarla igualmente.", saved);
+  if (saved) { form.reset(); renderSlots(); }
+  send.disabled = false; send.textContent = "Reservar y abrir WhatsApp";
+});
+
+
+/* Carrusel del inicio */
+(() => {
+  const slides=[...document.querySelectorAll(".slide")], caps=["Color y balayage","Corte y peinado","Manicura y pedicura","Barbería premium","Nuestro salón"];
+  const links=["#servicios","#servicios","#oferta","#servicios","#experiencia"];
+  const dots=document.getElementById("dots"), cap=document.getElementById("slideCap");
+  slides.forEach((_,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Foto "+(i+1));b.onclick=()=>{go(i);restart()};dots.appendChild(b)});
+  let i=0,t;
+  function go(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle("on",k===i));[...dots.children].forEach((d,k)=>d.setAttribute("aria-current",k===i));cap.textContent=caps[i];cap.href=links[i]}
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function restart(){clearInterval(t);if(!reduce)t=setInterval(()=>go(i+1),5000)}
+  document.getElementById("sPrev").onclick=()=>{go(i-1);restart()};
+  document.getElementById("sNext").onclick=()=>{go(i+1);restart()};
+  const orb=document.querySelector(".orb");orb.addEventListener("mouseenter",()=>clearInterval(t));orb.addEventListener("mouseleave",restart);
+  let x0=null;orb.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+  orb.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));restart()}x0=null});
+  go(0);restart();
+})();
+
+/* Nav y apariciones */
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 30), { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
