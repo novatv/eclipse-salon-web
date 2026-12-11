@@ -72,7 +72,7 @@
   /* Marco eclipse: foto en círculo con anillo y destello */
   .orb{position:relative;aspect-ratio:1;max-width:520px;justify-self:end;width:100%}
   .orb .ring{position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(241,207,134,.35)}
-  .orb .ring::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold-2);top:50%;left:-5px;box-shadow:0 0 18px 4px rgba(241,207,134,.55)}
+  .orb .ring::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold-2);top:50%;left:-5px;outline:3px solid var(--ink)}
   .orb .ring{animation:spin 26s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .slides{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--ink-3)}
@@ -86,7 +86,7 @@
   .sbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ivory);font-size:1.2rem;line-height:1;cursor:pointer;transition:border-color .3s}
   .sbtn:hover{border-color:var(--gold-2)}
   .dots{display:flex;gap:8px}
-  .dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(244,236,223,.25);cursor:pointer;transition:width .4s var(--ease),background .3s}
+  .dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(244,236,223,.25);cursor:pointer;transition:background .3s}
   .dots button[aria-current="true"]{width:26px;background:var(--gold)}
 
   /* SERVICIOS */
