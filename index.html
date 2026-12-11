@@ -100,6 +100,7 @@
   .item h3{font-size:1.6rem}
   .item p{grid-column:1/-1;color:var(--muted);font-size:.95rem;max-width:520px}
   .item .tag{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:.35em .8em;white-space:nowrap}
+  .item .tag.soon{background:var(--gold-2);color:var(--ink);border-color:var(--gold-2)}
   .item a.book{grid-column:1/-1;justify-self:start;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);margin-top:4px;border-bottom:1px solid transparent;transition:border-color .3s}
   .item a.book:hover{border-color:var(--gold-2)}
   .menu[hidden]{display:none}
@@ -275,7 +276,7 @@
       <button role="tab" aria-selected="true" aria-controls="m-cabello" id="t-cabello">Cabello</button>
       <button role="tab" aria-selected="false" aria-controls="m-barberia" id="t-barberia">Barbería</button>
       <button role="tab" aria-selected="false" aria-controls="m-estetica" id="t-estetica">Estética</button>
-      <button role="tab" aria-selected="false" aria-controls="m-spa" id="t-spa">Spa y cuerpo</button>
+      <button role="tab" aria-selected="false" aria-controls="m-spa" id="t-spa">Spa y cuerpo · pronto</button>
     </div>
 
     <div class="menu" id="m-cabello" role="tabpanel" aria-labelledby="t-cabello">
@@ -285,7 +286,7 @@
       <div class="item"><h3>Botox y reconstrucción</h3><span class="tag">Tratamiento</span><p>Botox capilar, reparación, nutrición e hidratación profunda para cabellos secos o sin brillo.</p><a class="book" href="#reserva" data-s="Botox / reconstrucción capilar">Reservar →</a></div>
       <div class="item"><h3>Alisados naturales</h3><span class="tag">Antifrizz</span><p>Alisados y tratamientos antifrizz de base natural, con keratina, para un liso con movimiento y brillo.</p><a class="book" href="#reserva" data-s="Alisado / antifrizz">Reservar →</a></div>
       <div class="item"><h3>Corte y peinado</h3><span class="tag">Mujer</span><p>Cortes, cambios de look y peinados de evento. Te asesoramos según tu rostro y tu rutina.</p><a class="book" href="#reserva" data-s="Corte y peinado">Reservar →</a></div>
-      <div class="item"><h3>Spa capilar japonés</h3><span class="tag">Ritual</span><p>Ritual de purificación, masaje y brillo para el cuero cabelludo y la fibra.</p><a class="book" href="#reserva" data-s="Spa capilar japonés">Reservar →</a></div>
+      <div class="item"><h3>Spa capilar japonés</h3><span class="tag soon">Muy pronto</span><p>Ritual de purificación, masaje y brillo para el cuero cabelludo y la fibra.</p></div>
     </div>
 
     <div class="menu" id="m-barberia" role="tabpanel" aria-labelledby="t-barberia" hidden>
@@ -297,7 +298,7 @@
 
     <div class="menu" id="m-estetica" role="tabpanel" aria-labelledby="t-estetica" hidden>
       <div class="item"><h3>Pestañas pelo a pelo</h3><span class="tag">Extensiones</span><p>Una mirada más definida y natural, para olvidarte del rímel.</p><a class="book" href="#reserva" data-s="Extensiones de pestañas">Reservar →</a></div>
-      <div class="item"><h3>Cejas</h3><span class="tag">Henna</span><p>Diseño de cejas con henna, tinte y laminado.</p><a class="book" href="#reserva" data-s="Cejas">Reservar →</a></div>
+      <div class="item"><h3>Cejas</h3><span class="tag soon">Muy pronto</span><p>Diseño de cejas con henna, tinte y laminado.</p></div>
       <div class="item"><h3>Manicura</h3><span class="tag">Manos</span><p>Manicura, gel, acrílico y nail art. Tu momento de terapia.</p><a class="book" href="#reserva" data-s="Manicura">Reservar →</a></div>
       <div class="item"><h3>Pedicura</h3><span class="tag">Pies</span><p>Pedicura completa con esmaltado normal o semipermanente, para unos pies cuidados y bonitos.</p><a class="book" href="#reserva" data-s="Pedicura">Reservar →</a></div>
       <div class="item"><h3>Depilación con cera</h3><span class="tag">Facial y corporal</span><p>Especialistas en cera, facial y corporal.</p><a class="book" href="#reserva" data-s="Depilación">Reservar →</a></div>
@@ -306,8 +307,8 @@
     </div>
 
     <div class="menu" id="m-spa" role="tabpanel" aria-labelledby="t-spa" hidden>
-      <div class="item"><h3>Masajes</h3><span class="tag">Relax</span><p>Relajantes, terapéuticos y descontracturantes.</p><a class="book" href="#reserva" data-s="Masaje">Reservar →</a></div>
-      <div class="item"><h3>Maderoterapia</h3><span class="tag">Cuerpo</span><p>Drenaje linfático y modelado corporal.</p><a class="book" href="#reserva" data-s="Maderoterapia">Reservar →</a></div>
+      <div class="item"><h3>Masajes</h3><span class="tag soon">Muy pronto</span><p>Relajantes, terapéuticos y descontracturantes.</p></div>
+      <div class="item"><h3>Maderoterapia</h3><span class="tag soon">Muy pronto</span><p>Drenaje linfático y modelado corporal.</p></div>
     </div>
   </div>
 </section>
@@ -381,10 +382,10 @@
       <label class="field"><span>Servicio</span>
         <select name="service" id="service" required>
           <option value="">Elige un servicio</option>
-          <optgroup label="Cabello"><option>Color y mechas</option><option>Corrección de color</option><option>Repolarización botánica</option><option>Botox / reconstrucción capilar</option><option>Alisado / antifrizz</option><option>Corte y peinado</option><option>Spa capilar japonés</option></optgroup>
+          <optgroup label="Cabello"><option>Color y mechas</option><option>Corrección de color</option><option>Repolarización botánica</option><option>Botox / reconstrucción capilar</option><option>Alisado / antifrizz</option><option>Corte y peinado</option></optgroup>
           <optgroup label="Barbería"><option>Barbería: corte + lavado</option><option>Barbería: barba</option><option>Barbería: coloración</option><option>Barbería: niños y bebés</option></optgroup>
-          <optgroup label="Estética"><option>Extensiones de pestañas</option><option>Cejas</option><option>Manicura semipermanente (oferta)</option><option>Manicura tradicional (oferta)</option><option>Manos &amp; pies semipermanente (oferta)</option><option>Limpieza manos &amp; pies (oferta)</option><option>Manos semipermanente estudiantes (oferta)</option><option>Manicura</option><option>Pedicura</option><option>Depilación</option><option>Facial</option><option>Maquillaje</option></optgroup>
-          <optgroup label="Spa y cuerpo"><option>Masaje</option><option>Maderoterapia</option></optgroup>
+          <optgroup label="Estética"><option>Extensiones de pestañas</option><option>Manicura semipermanente (oferta)</option><option>Manicura tradicional (oferta)</option><option>Manos &amp; pies semipermanente (oferta)</option><option>Limpieza manos &amp; pies (oferta)</option><option>Manos semipermanente estudiantes (oferta)</option><option>Manicura</option><option>Pedicura</option><option>Depilación</option><option>Facial</option><option>Maquillaje</option></optgroup>
+          
           <option>Otro / no estoy seguro</option>
         </select>
       </label>
