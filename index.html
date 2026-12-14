@@ -4,20 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eclipse Luxury Beauty Salon · Peluquería, barbería y estética en Deusto, Bilbao</title>
-<meta name="description" content="Salón unisex en Deusto, Bilbao: color y balayage, botox y repolarización capilar, barbería premium, pestañas pelo a pelo, cejas, manicura, pedicura, masajes y maderoterapia. Reserva tu cita online.">
+<meta name="description" content="Salón unisex en Deusto, Bilbao: color y balayage, botox y repolarización capilar, barbería premium, pestañas pelo a pelo, manicura, pedicura, depilación y faciales. Reserva tu cita online.">
 <meta property="og:title" content="Eclipse Luxury Beauty Salon · Bilbao">
 <meta property="og:description" content="Hair · Barber · Beauty · Spa en Deusto, Bilbao. Reserva tu cita.">
-<meta property="og:image" content="assets/salon.webp">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://novatv.github.io/eclipse-salon-web/assets/salon.webp">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0a08">
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HairSalon","name":"Eclipse Luxury Beauty Salon","image":"https://eclipsesalon.es/assets/salon.webp",
+{"@context":"https://schema.org","@type":"HairSalon","name":"Eclipse Luxury Beauty Salon","image":"https://novatv.github.io/eclipse-salon-web/assets/salon.webp",
  "telephone":"+34747421853","url":"https://eclipsesalon.es/",
  "address":{"@type":"PostalAddress","streetAddress":"Av. Lehendakari Aguirre 11, entrada por Av. Madariaga","addressLocality":"Bilbao","postalCode":"48014","addressRegion":"Bizkaia","addressCountry":"ES"},
- "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"20:00"}],
+ "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}],
  "geo":{"@type":"GeoCoordinates","latitude":43.2711685,"longitude":-2.9441185},
  "sameAs":["https://www.instagram.com/eclipseluxurysalon/"]}
 </script>
@@ -39,6 +42,7 @@
   .wrap{width:min(1200px,90vw);margin-inline:auto}
   .eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
   h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02}
+  h3,.eur,.facts b{font-optical-sizing:none;font-variation-settings:"opsz" 11}
   h2{font-size:clamp(2.6rem,5.6vw,4.8rem);margin:.3em 0 .35em}
   h2 em,h1 em{font-style:italic;color:var(--gold-2)}
   .lead{color:var(--muted);font-size:1.08rem;max-width:520px}
@@ -58,6 +62,16 @@
   nav ul a{transition:color .3s}
   nav ul a:hover{color:var(--gold-2)}
   nav .btn{padding:.85em 1.4em}
+
+  .burger{display:none}
+  nav .btn,nav ul a{white-space:nowrap}
+  @media (max-width:1180px){
+    nav ul:not(.open){display:none}
+    nav .wrap{gap:12px} nav .brand{margin-right:auto}
+    .burger{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold-2);cursor:pointer}
+    nav ul.open{display:flex;flex-direction:column;gap:0;position:absolute;inset:84px 0 auto;background:var(--ink-2);border-block:1px solid var(--line);padding:8px 5vw 16px}
+    nav ul.open a{display:block;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ivory)}
+  }
 
   /* HERO */
   .hero{min-height:100svh;display:grid;align-items:center;padding:120px 0 70px;position:relative;isolation:isolate;overflow:hidden}
@@ -151,6 +165,20 @@
   form.card .btn:disabled{opacity:.6;cursor:wait}
   .fine{color:var(--muted);font-size:.82rem;margin-top:14px;text-align:center}
 
+  /* RESEÑAS */
+  .reviews{background:var(--ink-2);border-top:1px solid var(--line)}
+  .rev-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+  .score{display:flex;align-items:center;gap:20px;margin:6px 0 28px}
+  .score b{font-family:var(--serif);font-weight:400;font-size:4.6rem;line-height:1;color:var(--gold-2)}
+  .stars{display:block;color:var(--gold-2);font-size:1.3rem;letter-spacing:.14em;line-height:1.3}
+  .score small{color:var(--muted);font-size:.95rem}
+  .reviews blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.25}
+  .reviews cite{display:block;font-family:var(--sans);font-style:normal;font-size:.92rem;color:var(--muted);margin-top:14px}
+  .loved{list-style:none;margin-top:34px;border-top:1px solid var(--line)}
+  .loved li{padding:15px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+  .loved b{font-weight:500;color:var(--ivory)}
+  .reviews .src{color:var(--muted);font-size:.82rem;margin-top:22px}
+
   /* CONTACTO */
   .contact{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
   .contact a,.contact div{background:var(--ink-2);border:1px solid var(--line);border-radius:22px;padding:32px 28px;transition:border-color .4s var(--ease),transform .5s var(--ease)}
@@ -170,7 +198,7 @@
   .prices{list-style:none;border-top:1px solid var(--line)}
   .prices li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
   .prices h3{font-size:1.45rem}
-  .prices .eur{font-family:var(--serif);font-size:2rem;color:var(--gold-2);line-height:1}
+  .prices .eur{font-family:var(--serif);font-weight:500;font-size:1.8rem;white-space:nowrap;color:var(--gold-2);line-height:1}
   .prices small{grid-column:1/-1;color:var(--muted);font-size:.92rem}
   .gift{margin-top:30px;padding:22px 24px;border:1px dashed rgba(241,207,134,.45);border-radius:18px;color:var(--ivory)}
   .gift b{color:var(--gold-2);font-weight:500}
@@ -186,18 +214,19 @@
   footer .links{display:flex;gap:24px;flex-wrap:wrap}
   footer .links a:hover{color:var(--gold-2)}
 
-  .wa{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#1faa59;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .4s var(--ease)}
+  .wa{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#1faa59;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .4s var(--ease),opacity .3s,visibility .3s}
+  .wa.off{opacity:0;visibility:hidden}
   .wa:hover{transform:scale(1.07)}
 
   .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
   .reveal.in{opacity:1;transform:none}
 
   @media (max-width:920px){
-    nav ul{display:none}
     .hero .wrap,.exp .wrap,.book-grid{grid-template-columns:1fr;gap:50px}
     .orb{justify-self:center;max-width:420px;margin-bottom:80px}
     .menu{grid-template-columns:1fr}
-    .seal .wrap,.contact{grid-template-columns:1fr}
+    .seal .wrap,.contact,.rev-grid{grid-template-columns:1fr}
+    .rev-grid{gap:44px}
     .stack{max-width:440px}
     section{padding:90px 0}
   }
@@ -214,14 +243,16 @@
 <nav id="nav" aria-label="Principal">
   <div class="wrap">
     <a href="#top" class="brand" aria-label="Eclipse Luxury Beauty Salon, inicio"><img src="assets/logo.webp" alt="Eclipse Luxury Beauty Salon"></a>
-    <ul>
+    <ul id="menu">
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#oferta">Oferta uñas</a></li>
       <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
       <li><a href="#reserva">Reserva</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <a href="#reserva" class="btn btn-gold">Pide tu cita</a>
+    <button type="button" class="burger" id="burger" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg width="20" height="14" viewBox="0 0 20 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18"/></svg></button>
   </div>
 </nav>
 
@@ -238,7 +269,7 @@
       </div>
       <div class="facts">
         <div><b>11+</b><span>Años de oficio</span></div>
-        <div><b>Lun–Sáb</b><span>09:00 — 20:00</span></div>
+        <div><b>Lun–Sáb</b><span>09:00 — 19:00</span></div>
         <div><b>Unisex</b><span>Mujer · Hombre · Niños</span></div>
       </div>
     </div>
@@ -362,6 +393,29 @@
   </div>
 </section>
 
+<section id="resenas" class="reviews">
+  <div class="wrap rev-grid">
+    <div>
+      <p class="eyebrow reveal">Reseñas en Google</p>
+      <h2 class="reveal" style="--d:.08s">Lo dicen <em>ellos</em></h2>
+      <div class="score reveal" style="--d:.16s"><b>5,0</b><div><span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span><small>15 reseñas en Google</small></div></div>
+      <div class="cta reveal" style="--d:.24s">
+        <a class="btn btn-gold" href="https://www.google.com/maps?cid=4200309099509540484&hl=es" target="_blank" rel="noopener">Leer reseñas →</a>
+        <a class="btn btn-line" href="https://search.google.com/local/writereview?placeid=ChIJo9x73ipRTg0RhGYbL99-Sjo" target="_blank" rel="noopener">Deja la tuya</a>
+      </div>
+    </div>
+    <div class="reveal" style="--d:.12s">
+      <blockquote>«El trato espectacular y muy buen servicio. Salgo renovada!»<cite>Marina G. · reseña de 5 estrellas en Google</cite></blockquote>
+      <ul class="loved" aria-label="Lo que más destacan las reseñas">
+        <li><b>Mónica,</b> la más nombrada: 7 de las 15 reseñas hablan de ella.</li>
+        <li><b>El pelo:</b> cortes, color y buenos consejos para cuidarlo.</li>
+        <li><b>La atención:</b> un trato cercano y profesional.</li>
+      </ul>
+      <p class="src">Nota y número de reseñas a 14 de diciembre de 2026. Publicadas por usuarios de Google, que no las verifica.</p>
+    </div>
+  </div>
+</section>
+
 <section id="reserva">
   <div class="wrap book-grid">
     <div>
@@ -405,13 +459,13 @@
     <p class="eyebrow reveal">Contacto</p>
     <h2 class="reveal" style="--d:.08s">Te <em>esperamos</em></h2>
     <div class="contact">
-      <a class="reveal" href="https://www.google.com/maps/search/?api=1&query=43.2711685,-2.9441185" target="_blank" rel="noopener">
+      <a class="reveal" href="https://www.google.com/maps?cid=4200309099509540484&hl=es" target="_blank" rel="noopener">
         <p class="eyebrow">Dónde</p><h3>Av. Lehendakari Aguirre 11</h3><p>Entrada por Av. Madariaga · 48014 Deusto, Bilbao. Edificio azul, en los bajos, junto al bar KuKu.</p><span class="go">Cómo llegar →</span>
       </a>
       <div class="reveal" style="--d:.1s">
-        <p class="eyebrow">Horario</p><h3>Lunes a sábado</h3>
-        <ul class="hours"><li>Lun – Sáb <b>09:00 – 20:00</b></li><li>Domingo <b>Cerrado</b></li></ul>
-        <p style="margin-top:10px;font-size:.9rem">Con o sin cita previa.</p>
+        <p class="eyebrow">Horario</p><h3>Abierto todos los días</h3>
+        <ul class="hours"><li>Lun – Sáb <b>09:00 – 19:00</b></li><li>Domingo <b>Con cita previa</b></li></ul>
+        <p style="margin-top:10px;font-size:.9rem">De lunes a sábado, con o sin cita previa.</p>
       </div>
       <a class="reveal" style="--d:.2s" href="tel:+34747421853">
         <p class="eyebrow">Habla con nosotros</p><h3>747 421 853</h3><p>Llamada o WhatsApp · @eclipseluxurysalon</p><span class="go">Llamar ahora →</span>
@@ -426,7 +480,7 @@
     <div class="links">
       <a href="https://www.instagram.com/eclipseluxurysalon/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://wa.me/34747421853" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="/agenda">Acceso del salón</a>
+      <a href="https://eclipsesalon.es/agenda">Acceso del salón</a>
     </div>
     <p>© <span id="y"></span> Eclipse Luxury Beauty Salon · Bilbao</p>
   </div>
@@ -440,7 +494,7 @@
 const SB_URL = "https://ahncohxdxpcmfdbtfpoo.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFobmNvaHhkeHBjbWZkYnRmcG9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4ODgwMDQsImV4cCI6MjA5NTQ2NDAwNH0.mV5lFmqiDcmO_dy0Dn0p1RsUxox6AxyCuskpEuli6aY";   /* clave pública (anon) de la agenda actual */
 const WA = "34747421853";
-const SLOTS = ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30"];
+const SLOTS = ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","16:00","16:30","17:00","17:30","18:00","18:30"];
 
 document.getElementById("y").textContent = new Date().getFullYear();
 
@@ -459,7 +513,7 @@ document.querySelector('[role="tablist"]').addEventListener("keydown", e => {
 const svc = document.getElementById("service");
 document.querySelectorAll("a.book").forEach(a => a.addEventListener("click", () => { svc.value = a.dataset.s; }));
 
-/* Fecha: desde hoy, sin domingos; horas como botones */
+/* Fecha: desde hoy; domingos solo con cita previa; horas como botones */
 const date = document.getElementById("date"), slots = document.getElementById("slots");
 const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 date.min = iso(new Date());
@@ -468,12 +522,12 @@ function renderSlots() {
   hour = "";
   if (!date.value) { slots.innerHTML = '<p class="note">Elige primero el día.</p>'; return; }
   const d = new Date(date.value + "T12:00");
-  if (d.getDay() === 0) { slots.innerHTML = '<p class="note">Los domingos estamos cerrados. Elige otro día.</p>'; return; }
+  const sunday = d.getDay() === 0;
   const now = new Date(), today = date.value === iso(now);
   const free = SLOTS.filter(s => !today || new Date(date.value + "T" + s) > new Date(now.getTime() + 30 * 6e4));
-  slots.innerHTML = free.length
+  slots.innerHTML = (sunday && free.length ? '<p class="note">Los domingos atendemos solo con cita previa: espera nuestra confirmación por WhatsApp.</p>' : "") + (free.length
     ? free.map(s => `<button type="button" aria-pressed="false">${s}</button>`).join("")
-    : '<p class="note">Hoy ya no quedan horas. Elige otro día.</p>';
+    : '<p class="note">Hoy ya no quedan horas. Elige otro día.</p>');
 }
 date.addEventListener("change", renderSlots);
 slots.addEventListener("click", e => {
@@ -490,6 +544,10 @@ form.addEventListener("submit", async e => {
   const f = Object.fromEntries(new FormData(form));
   if (!f.name.trim() || !f.phone.trim() || !f.service || !f.date || !hour)
     return say("Completa nombre, teléfono, servicio, día y hora.", false);
+  if (!/^(\+|00)?\d{9,15}$/.test(f.phone.replace(/[\s().-]/g, "")))
+    return say("Revisa el teléfono: debe tener al menos 9 cifras.", false);
+  if (f.date < iso(new Date()))
+    return say("Ese día ya ha pasado. Elige otro.", false);
   const nice = new Date(f.date + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
   const text = `Hola Eclipse ✨ Quiero reservar:\n• ${f.service}\n• ${nice} a las ${hour}\n• ${f.name.trim()} · ${f.phone.trim()}` + (f.notes.trim() ? `\n• Notas: ${f.notes.trim()}` : "");
   const wa = window.open("about:blank", "_blank");
@@ -528,6 +586,16 @@ form.addEventListener("submit", async e => {
   orb.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));restart()}x0=null});
   go(0);restart();
 })();
+
+/* Menú móvil */
+const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+const toggleMenu = open => { menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+burger.addEventListener("click", () => toggleMenu(!menu.classList.contains("open")));
+document.getElementById("nav").addEventListener("click", e => { if (e.target.closest("a")) toggleMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { toggleMenu(false); burger.focus(); } });
+
+/* El WhatsApp flotante se oculta sobre el formulario para no tapar el botón */
+new IntersectionObserver(([e]) => document.querySelector(".wa").classList.toggle("off", e.isIntersecting)).observe(form);
 
 /* Nav y apariciones */
 const nav = document.getElementById("nav");
