@@ -626,7 +626,7 @@ form.addEventListener("submit", e => {
     fetch(SB_URL + "/rest/v1/appointments", {
       method: "POST", keepalive: true,
       headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({ name: f.name.trim(), phone: f.phone.trim() || null, service: f.service, appointment_date: f.date, appointment_time: hour, notes: f.notes.trim() || null })
+      body: JSON.stringify({ name: f.name.trim(), phone: f.phone.trim() || null, service: f.service, appointment_date: f.date, appointment_time: hour, notes: [f.reminder !== "none" ? "Recordatorio: " + REM[f.reminder] : "Sin recordatorio", f.notes.trim()].filter(Boolean).join(" · ") })
     }).catch(() => {});
   } catch (err) {}
   const url = waLink(text);
