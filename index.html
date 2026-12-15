@@ -160,9 +160,7 @@
   .slots .note{grid-column:1/-1;color:var(--muted);font-size:.9rem}
   .msg{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:.95rem;display:none}
   .msg.ok{display:block;background:rgba(216,173,92,.14);color:var(--gold-2)}
-  .msg .cal{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.msg .cal a{padding:9px 14px;border:1px solid rgba(241,207,134,.45);border-radius:999px;color:var(--gold-2);font-size:.85rem}
-.msg.err{display:block;background:rgba(232,89,12,.16);color:#ffb08a}
+  .msg.err{display:block;background:rgba(232,89,12,.16);color:#ffb08a}
   form.card .btn{width:100%;justify-content:center;margin-top:6px}
   form.card .btn:disabled{opacity:.6;cursor:wait}
   .fine{color:var(--muted);font-size:.82rem;margin-top:14px;text-align:center}
@@ -480,14 +478,6 @@
       </label>
       <label class="field"><span>Día</span><input type="date" name="date" id="date" required></label>
       <div class="field" role="group" aria-labelledby="lg-h"><span class="legend" id="lg-h">Hora</span><div class="slots" id="slots"><p class="note">Elige primero el día.</p></div></div>
-      <label class="field"><span>¿Quieres que tu móvil te avise de la cita?</span>
-        <select name="reminder" id="reminder">
-          <option value="both">Sí: el día antes y 2 horas antes</option>
-          <option value="day">Sí: solo el día antes</option>
-          <option value="2h">Sí: solo 2 horas antes</option>
-          <option value="none">No, gracias</option>
-        </select>
-      </label>
       <label class="field"><span>Notas (opcional)</span><textarea name="notes" rows="2" placeholder="Largo de pelo, color actual, alergias…"></textarea></label>
       <button class="btn btn-gold" type="submit" id="send">Reservar por WhatsApp</button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -584,29 +574,6 @@ slots.addEventListener("click", e => {
   hour = b.textContent;
 });
 
-/* Recordatorio: la clienta guarda la cita en su calendario, con aviso el día antes y 2 horas antes */
-const ADDR = "Eclipse Luxury Beauty Salon, Av. Lehendakari Aguirre 11 (entrada por Av. Madariaga), 48014 Bilbao";
-const REM = { both: "el día antes y 2 horas antes", day: "el día antes", "2h": "2 horas antes" };
-function addReminder(service, day, time, when) {
-  const start = new Date(day + "T" + time), end = new Date(start.getTime() + 60 * 6e4);
-  const utc = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const title = "Cita en Eclipse: " + service;
-  const info = "Tu cita en Eclipse Luxury Beauty Salon. Si no puedes venir, avísanos por WhatsApp: +34 747 42 18 53";
-  const g = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) +
-    "&dates=" + utc(start) + "/" + utc(end) + "&details=" + encodeURIComponent(info) + "&location=" + encodeURIComponent(ADDR);
-  const esc = t => t.replace(/[\\,;]/g, m => "\\" + m);
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Eclipse//Cita//ES", "BEGIN:VEVENT",
-    "UID:" + utc(start) + "-" + Math.random().toString(36).slice(2) + "@eclipse", "DTSTAMP:" + utc(new Date()),
-    "DTSTART:" + utc(start), "DTEND:" + utc(end), "SUMMARY:" + esc(title), "DESCRIPTION:" + esc(info), "LOCATION:" + esc(ADDR),
-    ...(when !== "2h" ? ["BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Mañana tienes cita en Eclipse", "END:VALARM"] : []),
-    ...(when !== "day" ? ["BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:En 2 horas tienes cita en Eclipse", "END:VALARM"] : []),
-    "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-  const box = document.createElement("div"); box.className = "cal";
-  const a1 = document.createElement("a"); a1.href = g; a1.target = "_blank"; a1.rel = "noopener"; a1.textContent = "🔔 Avisarme (Android / Google)";
-  const a2 = document.createElement("a"); a2.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a2.download = "cita-eclipse.ics"; a2.textContent = "🔔 Avisarme (iPhone)";
-  box.append(a1, a2); msg.append(document.createElement("br"), "Activa tu recordatorio: pulsa uno de estos botones y tu móvil te avisará " + REM[when] + ".", box);
-}
-
 /* Envío: guarda en la agenda y abre WhatsApp */
 const form = document.getElementById("book"), msg = document.getElementById("msg"), send = document.getElementById("send");
 const say = (t, ok) => { msg.textContent = t; msg.className = "msg " + (ok ? "ok" : "err"); };
@@ -620,18 +587,17 @@ form.addEventListener("submit", e => {
   if (f.date < iso(new Date()))
     return say("Ese día ya ha pasado. Elige otro.", false);
   const nice = new Date(f.date + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
-  const text = `Hola Eclipse ✨ Quiero reservar:\n• ${f.service}\n• ${nice} a las ${hour}\n• ${f.name.trim()}` + (f.phone.trim() ? ` · ${f.phone.trim()}` : "") + (f.reminder !== "none" ? `\n• Recordatorio: ${REM[f.reminder]}` : "") + (f.notes.trim() ? `\n• Notas: ${f.notes.trim()}` : "");
+  const text = `Hola Eclipse ✨ Quiero reservar:\n• ${f.service}\n• ${nice} a las ${hour}\n• ${f.name.trim()}` + (f.phone.trim() ? ` · ${f.phone.trim()}` : "") + (f.notes.trim() ? `\n• Notas: ${f.notes.trim()}` : "");
   /* Guarda la cita en la agenda sin hacer esperar a la clienta */
   try {
     fetch(SB_URL + "/rest/v1/appointments", {
       method: "POST", keepalive: true,
       headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({ name: f.name.trim(), phone: f.phone.trim() || null, service: f.service, appointment_date: f.date, appointment_time: hour, notes: [f.reminder !== "none" ? "Recordatorio: " + REM[f.reminder] : "Sin recordatorio", f.notes.trim()].filter(Boolean).join(" · ") })
+      body: JSON.stringify({ name: f.name.trim(), phone: f.phone.trim() || null, service: f.service, appointment_date: f.date, appointment_time: hour, notes: f.notes.trim() || null })
     }).catch(() => {});
   } catch (err) {}
   const url = waLink(text);
   say("Abriendo WhatsApp… Pulsa Enviar para confirmar tu cita.", true);
-  if (f.reminder !== "none") addReminder(f.service, f.date, hour, f.reminder);
   form.reset(); renderSlots();
   if (MOBILE || !window.open(url, "_blank", "noopener")) location.href = url;
 });
