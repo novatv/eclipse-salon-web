@@ -480,11 +480,11 @@
       </label>
       <label class="field"><span>Día</span><input type="date" name="date" id="date" required></label>
       <div class="field" role="group" aria-labelledby="lg-h"><span class="legend" id="lg-h">Hora</span><div class="slots" id="slots"><p class="note">Elige primero el día.</p></div></div>
-      <label class="field"><span>Recordatorio de tu cita</span>
+      <label class="field"><span>¿Quieres que tu móvil te avise de la cita?</span>
         <select name="reminder" id="reminder">
-          <option value="both">El día antes y 2 horas antes</option>
-          <option value="day">Solo el día antes</option>
-          <option value="2h">Solo 2 horas antes</option>
+          <option value="both">Sí: el día antes y 2 horas antes</option>
+          <option value="day">Sí: solo el día antes</option>
+          <option value="2h">Sí: solo 2 horas antes</option>
           <option value="none">No, gracias</option>
         </select>
       </label>
@@ -602,9 +602,9 @@ function addReminder(service, day, time, when) {
     ...(when !== "day" ? ["BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:En 2 horas tienes cita en Eclipse", "END:VALARM"] : []),
     "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const box = document.createElement("div"); box.className = "cal";
-  const a1 = document.createElement("a"); a1.href = g; a1.target = "_blank"; a1.rel = "noopener"; a1.textContent = "Recordármelo en Google Calendar";
-  const a2 = document.createElement("a"); a2.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a2.download = "cita-eclipse.ics"; a2.textContent = "Recordármelo en iPhone / Outlook";
-  box.append(a1, a2); msg.append(document.createElement("br"), "Te avisaremos " + REM[when] + ". Guárdala también en tu calendario:", box);
+  const a1 = document.createElement("a"); a1.href = g; a1.target = "_blank"; a1.rel = "noopener"; a1.textContent = "🔔 Avisarme (Android / Google)";
+  const a2 = document.createElement("a"); a2.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a2.download = "cita-eclipse.ics"; a2.textContent = "🔔 Avisarme (iPhone)";
+  box.append(a1, a2); msg.append(document.createElement("br"), "Activa tu recordatorio: pulsa uno de estos botones y tu móvil te avisará " + REM[when] + ".", box);
 }
 
 /* Envío: guarda en la agenda y abre WhatsApp */
