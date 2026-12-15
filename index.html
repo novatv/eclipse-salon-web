@@ -153,6 +153,9 @@
   input::placeholder,textarea::placeholder{color:#6f665a}
   select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
   input[type=date]{color-scheme:dark}
+  .chosen{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+  .chosen:empty{display:none}
+  .chosen button{background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:.5em .95em;font-size:.88rem;font-weight:600;cursor:pointer}
   .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
   .slots button{background:var(--ink);border:1px solid rgba(244,236,223,.14);border-radius:10px;padding:.65em 0;font-size:.92rem;cursor:pointer;transition:all .25s var(--ease)}
   .slots button:hover{border-color:var(--gold)}
@@ -468,15 +471,16 @@
         <label class="field"><span>Tu nombre</span><input name="name" required autocomplete="name" placeholder="Nombre y apellido"></label>
         <label class="field"><span>Teléfono (opcional)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="6XX XXX XXX"></label>
       </div>
-      <label class="field"><span>Servicio</span>
-        <select name="service" id="service" required>
-          <option value="">Elige un servicio</option>
+      <label class="field"><span>Servicios (puedes elegir varios)</span>
+        <select id="service" aria-describedby="chosen">
+          <option value="">Añade un servicio</option>
           <optgroup label="Cabello"><option>Color y mechas</option><option>Corrección de color</option><option>Botox capilar</option><option>Alisado / antifrizz</option><option>Corte y peinado</option></optgroup>
           <optgroup label="Barbería"><option>Barbería: corte + lavado</option><option>Barbería: barba</option><option>Barbería: coloración</option><option>Barbería: niños y bebés</option></optgroup>
           <optgroup label="Estética"><option>Extensiones de pestañas</option><option>Manicura semipermanente (oferta)</option><option>Manicura tradicional (oferta)</option><option>Manos &amp; pies semipermanente (oferta)</option><option>Limpieza manos &amp; pies (oferta)</option><option>Manos semipermanente estudiantes (oferta)</option><option>Manicura</option><option>Pedicura</option><option>Depilación</option><option>Facial</option><option>Maquillaje</option></optgroup>
           
           <option>Otro / no estoy seguro</option>
         </select>
+        <div class="chosen" id="chosen" aria-live="polite"></div>
       </label>
       <label class="field"><span>Día</span><input type="date" name="date" id="date" required></label>
       <div class="field" role="group" aria-labelledby="lg-h"><span class="legend" id="lg-h">Hora</span><div class="slots" id="slots"><p class="note">Elige primero el día.</p></div></div>
@@ -554,8 +558,24 @@ document.querySelector('[role="tablist"]').addEventListener("keydown", e => {
 });
 
 /* "Reservar →" deja el servicio elegido */
-const svc = document.getElementById("service");
-document.querySelectorAll("a.book").forEach(a => a.addEventListener("click", () => { svc.value = a.dataset.s; }));
+/* Varios servicios: cada uno elegido se añade como etiqueta; pulsar la etiqueta lo quita */
+const svc = document.getElementById("service"), chosenBox = document.getElementById("chosen");
+let chosen = [];
+function renderChosen() {
+  chosenBox.innerHTML = "";
+  chosen.forEach(n => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = n + " ✕";
+    b.setAttribute("aria-label", "Quitar " + n);
+    b.addEventListener("click", () => { chosen = chosen.filter(x => x !== n); renderChosen(); });
+    chosenBox.append(b);
+  });
+  [...svc.options].forEach(o => { if (o.value) o.disabled = chosen.includes(o.value); });
+  svc.options[0].textContent = chosen.length ? "Añadir otro servicio" : "Añade un servicio";
+  svc.value = "";
+}
+function addService(n) { if (n && !chosen.includes(n)) { chosen.push(n); renderChosen(); } }
+svc.addEventListener("change", () => addService(svc.value));
+document.querySelectorAll("a.book").forEach(a => a.addEventListener("click", () => addService(a.dataset.s)));
 
 /* Fecha: desde hoy; domingos solo con cita previa; horas como botones */
 const date = document.getElementById("date"), slots = document.getElementById("slots");
@@ -586,25 +606,26 @@ const say = (t, ok) => { msg.textContent = t; msg.className = "msg " + (ok ? "ok
 form.addEventListener("submit", e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(form));
-  if (!f.name.trim() || !f.service || !f.date || !hour)
-    return say("Completa nombre, servicio, día y hora.", false);
+  if (!f.name.trim() || !chosen.length || !f.date || !hour)
+    return say("Completa nombre, al menos un servicio, día y hora.", false);
+  const services = chosen.join(" + ");
   if (f.phone.trim() && !/^(\+|00)?\d{9,15}$/.test(f.phone.replace(/[\s().-]/g, "")))
     return say("Revisa el teléfono: debe tener al menos 9 cifras.", false);
   if (f.date < iso(new Date()))
     return say("Ese día ya ha pasado. Elige otro.", false);
   const nice = new Date(f.date + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
-  const text = `Hola Eclipse ✨ Quiero reservar:\n• ${f.service}\n• ${nice} a las ${hour}\n• ${f.name.trim()}` + (f.phone.trim() ? ` · ${f.phone.trim()}` : "") + (f.notes.trim() ? `\n• Notas: ${f.notes.trim()}` : "");
+  const text = `Hola Eclipse ✨ Quiero reservar:\n• ${chosen.length > 1 ? chosen.join("\n• ") : services}\n• ${nice} a las ${hour}\n• ${f.name.trim()}` + (f.phone.trim() ? ` · ${f.phone.trim()}` : "") + (f.notes.trim() ? `\n• Notas: ${f.notes.trim()}` : "");
   /* Guarda la cita en la agenda sin hacer esperar a la clienta */
   try {
     fetch(SB_URL + "/rest/v1/appointments", {
       method: "POST", keepalive: true,
       headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({ name: f.name.trim(), phone: f.phone.trim() || null, service: f.service, appointment_date: f.date, appointment_time: hour, notes: f.notes.trim() || null })
+      body: JSON.stringify({ name: f.name.trim(), phone: f.phone.trim() || null, service: services, appointment_date: f.date, appointment_time: hour, notes: f.notes.trim() || null })
     }).catch(() => {});
   } catch (err) {}
   const url = waLink(text);
   say("Abriendo WhatsApp… Pulsa Enviar para confirmar tu cita.", true);
-  form.reset(); renderSlots();
+  form.reset(); chosen = []; renderChosen(); renderSlots();
   if (MOBILE || !window.open(url, "_blank", "noopener")) location.href = url;
 });
 
