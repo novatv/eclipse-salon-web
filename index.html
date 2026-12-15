@@ -464,7 +464,7 @@
     <form class="card reveal" id="book" novalidate>
       <div class="row2">
         <label class="field"><span>Tu nombre</span><input name="name" required autocomplete="name" placeholder="Nombre y apellido"></label>
-        <label class="field"><span>Teléfono</span><input name="phone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="6XX XXX XXX"></label>
+        <label class="field"><span>Teléfono (opcional)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="6XX XXX XXX"></label>
       </div>
       <label class="field"><span>Servicio</span>
         <select name="service" id="service" required>
@@ -479,9 +479,9 @@
       <label class="field"><span>Día</span><input type="date" name="date" id="date" required></label>
       <div class="field" role="group" aria-labelledby="lg-h"><span class="legend" id="lg-h">Hora</span><div class="slots" id="slots"><p class="note">Elige primero el día.</p></div></div>
       <label class="field"><span>Notas (opcional)</span><textarea name="notes" rows="2" placeholder="Largo de pelo, color actual, alergias…"></textarea></label>
-      <button class="btn btn-gold" type="submit" id="send">Reservar y abrir WhatsApp</button>
+      <button class="btn btn-gold" type="submit" id="send">Reservar por WhatsApp</button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
-      <p class="fine">Usamos tus datos solo para gestionar la cita.</p>
+      <p class="fine">Se abre WhatsApp con tu cita escrita: solo tienes que pulsar Enviar. En el ordenador se abre WhatsApp Web, sin instalar nada. Usamos tus datos solo para gestionar la cita.</p>
     </form>
   </div>
 </section>
@@ -526,6 +526,12 @@
 const SB_URL = "https://ahncohxdxpcmfdbtfpoo.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFobmNvaHhkeHBjbWZkYnRmcG9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4ODgwMDQsImV4cCI6MjA5NTQ2NDAwNH0.mV5lFmqiDcmO_dy0Dn0p1RsUxox6AxyCuskpEuli6aY";   /* clave pública (anon) de la agenda actual */
 const WA = "34747421853";
+/* En el móvil abre la app de WhatsApp; en el ordenador, WhatsApp Web (sin descargar nada) */
+const MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || matchMedia("(pointer:coarse)").matches;
+const waLink = t => MOBILE
+  ? `https://wa.me/${WA}` + (t ? `?text=${encodeURIComponent(t)}` : "")
+  : `https://web.whatsapp.com/send?phone=${WA}` + (t ? `&text=${encodeURIComponent(t)}` : "");
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => { a.href = waLink(""); });
 const SLOTS = ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","16:00","16:30","17:00","17:30","18:00","18:30"];
 
 document.getElementById("y").textContent = new Date().getFullYear();
@@ -571,33 +577,29 @@ slots.addEventListener("click", e => {
 /* Envío: guarda en la agenda y abre WhatsApp */
 const form = document.getElementById("book"), msg = document.getElementById("msg"), send = document.getElementById("send");
 const say = (t, ok) => { msg.textContent = t; msg.className = "msg " + (ok ? "ok" : "err"); };
-form.addEventListener("submit", async e => {
+form.addEventListener("submit", e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(form));
-  if (!f.name.trim() || !f.phone.trim() || !f.service || !f.date || !hour)
-    return say("Completa nombre, teléfono, servicio, día y hora.", false);
-  if (!/^(\+|00)?\d{9,15}$/.test(f.phone.replace(/[\s().-]/g, "")))
+  if (!f.name.trim() || !f.service || !f.date || !hour)
+    return say("Completa nombre, servicio, día y hora.", false);
+  if (f.phone.trim() && !/^(\+|00)?\d{9,15}$/.test(f.phone.replace(/[\s().-]/g, "")))
     return say("Revisa el teléfono: debe tener al menos 9 cifras.", false);
   if (f.date < iso(new Date()))
     return say("Ese día ya ha pasado. Elige otro.", false);
   const nice = new Date(f.date + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
-  const text = `Hola Eclipse ✨ Quiero reservar:\n• ${f.service}\n• ${nice} a las ${hour}\n• ${f.name.trim()} · ${f.phone.trim()}` + (f.notes.trim() ? `\n• Notas: ${f.notes.trim()}` : "");
-  const wa = window.open("about:blank", "_blank");
-  send.disabled = true; send.textContent = "Reservando…";
-  let saved = false;
+  const text = `Hola Eclipse ✨ Quiero reservar:\n• ${f.service}\n• ${nice} a las ${hour}\n• ${f.name.trim()}` + (f.phone.trim() ? ` · ${f.phone.trim()}` : "") + (f.notes.trim() ? `\n• Notas: ${f.notes.trim()}` : "");
+  /* Guarda la cita en la agenda sin hacer esperar a la clienta */
   try {
-    const r = await fetch(SB_URL + "/rest/v1/appointments", {
-      method: "POST",
+    fetch(SB_URL + "/rest/v1/appointments", {
+      method: "POST", keepalive: true,
       headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify({ name: f.name.trim(), phone: f.phone.trim() || null, service: f.service, appointment_date: f.date, appointment_time: hour, notes: f.notes.trim() || null })
-    });
-    saved = r.ok;
-  } catch (err) { saved = false; }
-  const url = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
-  if (wa) wa.location = url; else location.href = url;
-  say(saved ? "¡Cita registrada! Termina de enviar el mensaje de WhatsApp para confirmarla." : "No hemos podido guardarla en la agenda, pero te abrimos WhatsApp para confirmarla igualmente.", saved);
-  if (saved) { form.reset(); renderSlots(); }
-  send.disabled = false; send.textContent = "Reservar y abrir WhatsApp";
+    }).catch(() => {});
+  } catch (err) {}
+  const url = waLink(text);
+  say("Abriendo WhatsApp… Pulsa Enviar para confirmar tu cita.", true);
+  form.reset(); renderSlots();
+  if (MOBILE || !window.open(url, "_blank", "noopener")) location.href = url;
 });
 
 
