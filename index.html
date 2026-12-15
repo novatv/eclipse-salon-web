@@ -165,6 +165,22 @@
   form.card .btn:disabled{opacity:.6;cursor:wait}
   .fine{color:var(--muted);font-size:.82rem;margin-top:14px;text-align:center}
 
+  /* TARIFAS */
+  .item h3 .from{display:block;margin-top:6px;font-family:var(--sans);font-size:.82rem;font-weight:500;letter-spacing:.04em;color:var(--gold-2)}
+  .to-rates{display:inline-block;margin-top:8px;color:var(--gold-2);border-bottom:1px solid rgba(241,207,134,.4)}
+  .rates{border-top:1px solid var(--line)}
+  .rate-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px;margin-top:40px;align-items:start}
+  .rate{border-bottom:1px solid var(--line)}
+  .rate summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;cursor:pointer;list-style:none;font-family:var(--serif);font-size:clamp(1.3rem,4.5vw,1.6rem);line-height:1.2}
+  .rate summary::-webkit-details-marker{display:none}
+  .rate summary span{white-space:nowrap;font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .rate summary span::after{content:" +";}
+  .rate[open] summary span::after{content:" −"}
+  .rate ul{list-style:none;padding-bottom:18px}
+  .rate li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-top:1px dashed var(--line);color:var(--muted)}
+  .rate li b{font-weight:500;color:var(--ivory);white-space:nowrap}
+  .rates .lead a{color:var(--gold-2);border-bottom:1px solid rgba(241,207,134,.4)}
+
   /* RESEÑAS */
   .reviews{background:var(--ink-2);border-top:1px solid var(--line)}
   .rev-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
@@ -225,7 +241,7 @@
     .hero .wrap,.exp .wrap,.book-grid{grid-template-columns:1fr;gap:50px}
     .orb{justify-self:center;max-width:420px;margin-bottom:80px}
     .menu{grid-template-columns:1fr}
-    .seal .wrap,.contact,.rev-grid{grid-template-columns:1fr}
+    .seal .wrap,.contact,.rev-grid,.rate-grid{grid-template-columns:1fr}
     .rev-grid{gap:44px}
     .stack{max-width:440px}
     section{padding:90px 0}
@@ -301,7 +317,7 @@
         <p class="eyebrow reveal">Carta de servicios</p>
         <h2 class="reveal" style="--d:.08s">Todo en <em>un solo lugar</em></h2>
       </div>
-      <p class="lead reveal" style="--d:.16s">Uno de los salones más completos de Bilbao. Elige tu servicio y lo dejamos preparado en la reserva.</p>
+      <p class="lead reveal" style="--d:.16s">Uno de los salones más completos de Bilbao. Elige tu servicio y lo dejamos preparado en la reserva. <a class="to-rates" href="#tarifas">Ver todas las tarifas →</a></p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Categorías">
@@ -312,30 +328,30 @@
     </div>
 
     <div class="menu" id="m-cabello" role="tabpanel" aria-labelledby="t-cabello">
-      <div class="item"><h3>Color y mechas</h3><span class="tag">Tintes veganos</span><p>Babylights, balayage, técnica de color en raíz, brillos y matiz. Coloración Color My Organic, que nutre mientras tiñe.</p><a class="book" href="#reserva" data-s="Color y mechas">Reservar →</a></div>
+      <div class="item"><h3>Color y mechas<span class="from">desde 39,00 €</span></h3><span class="tag">Tintes veganos</span><p>Babylights, balayage, técnica de color en raíz, brillos y matiz. Coloración Color My Organic, que nutre mientras tiñe.</p><a class="book" href="#reserva" data-s="Color y mechas">Reservar →</a></div>
       <div class="item"><h3>Corrección de color</h3><span class="tag">Decoloración cuidada</span><p>Decoloración y tintes que hidratan, nutren y protegen la hebra. Recuperamos el tono que buscas sin castigar el cabello.</p><a class="book" href="#reserva" data-s="Corrección de color">Reservar →</a></div>
-      <div class="item"><h3>Repolarización botánica</h3><span class="tag">Santinique</span><p>Reconstrucción capilar que devuelve proteínas e hidratación: elasticidad, suavidad y cuerpo desde dentro.</p><a class="book" href="#reserva" data-s="Repolarización botánica">Reservar →</a></div>
+      <div class="item"><h3>Repolarización botánica<span class="from">desde 34,90 €</span></h3><span class="tag">Santinique</span><p>Reconstrucción capilar que devuelve proteínas e hidratación: elasticidad, suavidad y cuerpo desde dentro.</p><a class="book" href="#reserva" data-s="Repolarización botánica">Reservar →</a></div>
       <div class="item"><h3>Botox y reconstrucción</h3><span class="tag">Tratamiento</span><p>Botox capilar, reparación, nutrición e hidratación profunda para cabellos secos o sin brillo.</p><a class="book" href="#reserva" data-s="Botox / reconstrucción capilar">Reservar →</a></div>
-      <div class="item"><h3>Alisados naturales</h3><span class="tag">Antifrizz</span><p>Alisados y tratamientos antifrizz de base natural, con keratina, para un liso con movimiento y brillo.</p><a class="book" href="#reserva" data-s="Alisado / antifrizz">Reservar →</a></div>
-      <div class="item"><h3>Corte y peinado</h3><span class="tag">Mujer</span><p>Cortes, cambios de look y peinados de evento. Te asesoramos según tu rostro y tu rutina.</p><a class="book" href="#reserva" data-s="Corte y peinado">Reservar →</a></div>
+      <div class="item"><h3>Alisados naturales<span class="from">desde 200,00 €</span></h3><span class="tag">Antifrizz</span><p>Alisados y tratamientos antifrizz de base natural, con keratina, para un liso con movimiento y brillo.</p><a class="book" href="#reserva" data-s="Alisado / antifrizz">Reservar →</a></div>
+      <div class="item"><h3>Corte y peinado<span class="from">desde 21,90 €</span></h3><span class="tag">Mujer</span><p>Cortes, cambios de look y peinados de evento. Te asesoramos según tu rostro y tu rutina.</p><a class="book" href="#reserva" data-s="Corte y peinado">Reservar →</a></div>
       <div class="item"><h3>Spa capilar japonés</h3><span class="tag soon">Muy pronto</span><p>Ritual de purificación, masaje y brillo para el cuero cabelludo y la fibra.</p></div>
     </div>
 
     <div class="menu" id="m-barberia" role="tabpanel" aria-labelledby="t-barberia" hidden>
-      <div class="item"><h3>Corte + lavado</h3><span class="tag">Con bebida</span><p>Corte clásico, moderno o a tijera, degradados limpios y textura natural. Incluye lavado y bebida de cortesía.</p><a class="book" href="#reserva" data-s="Barbería: corte + lavado">Reservar →</a></div>
-      <div class="item"><h3>Barba</h3><span class="tag">Navaja</span><p>Perfilado y arreglo de barba, afeitado a navaja e hidratación profunda.</p><a class="book" href="#reserva" data-s="Barbería: barba">Reservar →</a></div>
+      <div class="item"><h3>Corte + lavado<span class="from">desde 14,90 €</span></h3><span class="tag">Con bebida</span><p>Corte clásico, moderno o a tijera, degradados limpios y textura natural. Incluye lavado y bebida de cortesía.</p><a class="book" href="#reserva" data-s="Barbería: corte + lavado">Reservar →</a></div>
+      <div class="item"><h3>Barba<span class="from">desde 9,90 €</span></h3><span class="tag">Navaja</span><p>Perfilado y arreglo de barba, afeitado a navaja e hidratación profunda.</p><a class="book" href="#reserva" data-s="Barbería: barba">Reservar →</a></div>
       <div class="item"><h3>Coloración masculina</h3><span class="tag">Con cita</span><p>Color y cobertura de canas para cabello y barba.</p><a class="book" href="#reserva" data-s="Barbería: coloración">Reservar →</a></div>
-      <div class="item"><h3>Niños y bebés</h3><span class="tag">Con cita</span><p>Corte para los más pequeños, con calma y paciencia.</p><a class="book" href="#reserva" data-s="Barbería: niños y bebés">Reservar →</a></div>
+      <div class="item"><h3>Niños y bebés<span class="from">desde 6,00 €</span></h3><span class="tag">Con cita</span><p>Corte para los más pequeños, con calma y paciencia.</p><a class="book" href="#reserva" data-s="Barbería: niños y bebés">Reservar →</a></div>
     </div>
 
     <div class="menu" id="m-estetica" role="tabpanel" aria-labelledby="t-estetica" hidden>
-      <div class="item"><h3>Pestañas pelo a pelo</h3><span class="tag">Extensiones</span><p>Una mirada más definida y natural, para olvidarte del rímel.</p><a class="book" href="#reserva" data-s="Extensiones de pestañas">Reservar →</a></div>
+      <div class="item"><h3>Pestañas pelo a pelo<span class="from">desde 60,00 €</span></h3><span class="tag">Extensiones</span><p>Una mirada más definida y natural, para olvidarte del rímel.</p><a class="book" href="#reserva" data-s="Extensiones de pestañas">Reservar →</a></div>
       <div class="item"><h3>Cejas</h3><span class="tag soon">Muy pronto</span><p>Diseño de cejas con henna, tinte y laminado.</p></div>
-      <div class="item"><h3>Manicura</h3><span class="tag">Manos</span><p>Manicura, gel, acrílico y nail art. Tu momento de terapia.</p><a class="book" href="#reserva" data-s="Manicura">Reservar →</a></div>
-      <div class="item"><h3>Pedicura</h3><span class="tag">Pies</span><p>Pedicura completa con esmaltado normal o semipermanente, para unos pies cuidados y bonitos.</p><a class="book" href="#reserva" data-s="Pedicura">Reservar →</a></div>
-      <div class="item"><h3>Depilación con cera</h3><span class="tag">Facial y corporal</span><p>Especialistas en cera, facial y corporal.</p><a class="book" href="#reserva" data-s="Depilación">Reservar →</a></div>
-      <div class="item"><h3>Faciales</h3><span class="tag">Piel</span><p>Hidratación, antiedad y limpieza profunda.</p><a class="book" href="#reserva" data-s="Facial">Reservar →</a></div>
-      <div class="item"><h3>Maquillaje</h3><span class="tag">Eventos</span><p>Social, novias y eventos.</p><a class="book" href="#reserva" data-s="Maquillaje">Reservar →</a></div>
+      <div class="item"><h3>Manicura<span class="from">desde 19,90 €</span></h3><span class="tag">Manos</span><p>Manicura, gel, acrílico y nail art. Tu momento de terapia.</p><a class="book" href="#reserva" data-s="Manicura">Reservar →</a></div>
+      <div class="item"><h3>Pedicura<span class="from">desde 29,90 €</span></h3><span class="tag">Pies</span><p>Pedicura completa con esmaltado normal o semipermanente, para unos pies cuidados y bonitos.</p><a class="book" href="#reserva" data-s="Pedicura">Reservar →</a></div>
+      <div class="item"><h3>Depilación con cera<span class="from">desde 4,90 €</span></h3><span class="tag">Facial y corporal</span><p>Especialistas en cera, facial y corporal.</p><a class="book" href="#reserva" data-s="Depilación">Reservar →</a></div>
+      <div class="item"><h3>Faciales<span class="from">desde 60,00 €</span></h3><span class="tag">Piel</span><p>Hidratación, antiedad y limpieza profunda.</p><a class="book" href="#reserva" data-s="Facial">Reservar →</a></div>
+      <div class="item"><h3>Maquillaje<span class="from">desde 35,00 €</span></h3><span class="tag">Eventos</span><p>Social, novias y eventos.</p><a class="book" href="#reserva" data-s="Maquillaje">Reservar →</a></div>
     </div>
 
     <div class="menu" id="m-spa" role="tabpanel" aria-labelledby="t-spa" hidden>
@@ -362,6 +378,22 @@
       <li><h3>Manos semipermanente estudiantes</h3><span class="eur">20€</span><small>Trae tu carnet de estudiante.</small></li>
       <li><h3>Oferta amig@</h3><span class="eur">-50%</span><small>Paga un servicio y el de tu acompañante sale a mitad de precio.</small></li>
     </ul>
+  </div>
+</section>
+
+<section id="tarifas" class="rates">
+  <div class="wrap">
+    <p class="eyebrow reveal">Tarifas</p>
+    <h2 class="reveal" style="--d:.08s">Precios <em>claros</em></h2>
+    <p class="lead reveal" style="--d:.16s">Algunos servicios varían según el largo del cabello. Los precios de uñas están en la <a href="#oferta">oferta de apertura</a>.</p>
+    <div class="rate-grid">
+      <details class="rate reveal" open><summary>Cabello<span>15 servicios</span></summary><ul><li>Lavar + peinar<b>14,90 €</b></li><li>Lavar + peinar, pelo largo<b>21,90 €</b></li><li>Lavar + peinar + mascarilla<b>22,90 €</b></li><li>Peinado<b>21,90 €</b></li><li>Peinado largo<b>24,90 €</b></li><li>Peinado XL<b>34,90 €</b></li><li>Corte dama<b>21,90 €</b></li><li>Cortar + secar<b>24,90 €</b></li><li>Cortar + peinar<b>29,90 €</b></li><li>Corte + hidratación<b>29,90 €</b></li><li>Corte de flequillo<b>9,00 €</b></li><li>Recogido<b>desde 59,90 €</b></li><li>Trenzas<b>35,00 €</b></li><li>Peinado infantil<b>15,00 €</b></li><li>Peinado infantil elaborado<b>25,00 €</b></li></ul></details>
+      <details class="rate reveal" open><summary>Color<span>13 servicios</span></summary><ul><li>Tinte completo<b>39,00 €</b></li><li>Tinte completo +<b>49,00 €</b></li><li>Tinte sin amoniaco<b>49,00 €</b></li><li>Tinte + peinado<b>45,00 €</b></li><li>Tinte + corte + peinar<b>55,00 €</b></li><li>Suplemento tinte, pelo largo<b>10,00 €</b></li><li>Matiz<b>14,90 €</b></li><li>Frontales<b>24,90 €</b></li><li>Mechas, pelo corto<b>39,90 €</b></li><li>Mechas, pelo largo<b>59,00 €</b></li><li>Mechas parciales<b>desde 39,90 €</b></li><li>Balayage<b>desde 120,00 €</b></li><li>Decoloración total<b>75,00 €</b></li></ul></details>
+      <details class="rate reveal"><summary>Tratamientos<span>9 servicios</span></summary><ul><li>Repolarización 1<b>34,90 €</b></li><li>Repolarización 2<b>49,90 €</b></li><li>Células madre 1<b>40,00 €</b></li><li>Células madre 2<b>53,20 €</b></li><li>S.O.S<b>55,50 €</b></li><li>S.O.S, pelo largo<b>77,70 €</b></li><li>Booster<b>78,90 €</b></li><li>Moldeado<b>desde 80,00 €</b></li><li>Keratina<b>desde 200,00 €</b></li></ul></details>
+      <details class="rate reveal"><summary>Barbería<span>8 servicios</span></summary><ul><li>Corte<b>14,90 €</b></li><li>Corte y perfilado<b>19,90 €</b></li><li>Barba<b>9,90 €</b></li><li>Corte + barba<b>24,90 €</b></li><li>Bebé<b>6,00 €</b></li><li>Papá e hijo<b>27,80 €</b></li><li>Papá e hijo deluxe<b>29,90 €</b></li><li>Bono 5 cortes<b>79,90 €</b></li></ul></details>
+      <details class="rate reveal"><summary>Depilación con cera<span>15 servicios</span></summary><ul><li>Mentón<b>4,90 €</b></li><li>Entrecejo<b>5,00 €</b></li><li>Labio superior<b>8,00 €</b></li><li>Nariz<b>8,00 €</b></li><li>Orejas<b>8,00 €</b></li><li>Medio rostro<b>10,00 €</b></li><li>Axilas<b>10,00 €</b></li><li>Medios brazos<b>15,00 €</b></li><li>Ingles<b>15,00 €</b></li><li>Pechos<b>18,00 €</b></li><li>Brazos enteros<b>20,00 €</b></li><li>Medias piernas<b>23,00 €</b></li><li>Pubis<b>25,00 €</b></li><li>Espalda<b>30,00 €</b></li><li>Piernas enteras<b>30,00 €</b></li></ul></details>
+      <details class="rate reveal"><summary>Facial y maquillaje<span>5 servicios</span></summary><ul><li>Limpieza facial<b>60,00 €</b></li><li>Rejuvenecimiento facial, mitad<b>150,00 €</b></li><li>Rejuvenecimiento facial completo<b>300,00 €</b></li><li>Maquillaje sencillo<b>35,00 €</b></li><li>Maquillaje social<b>70,00 €</b></li></ul></details>
+    </div>
   </div>
 </section>
 
