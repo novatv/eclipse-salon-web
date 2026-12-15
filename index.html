@@ -200,6 +200,8 @@
   .contact a,.contact div{background:var(--ink-2);border:1px solid var(--line);border-radius:22px;padding:32px 28px;transition:border-color .4s var(--ease),transform .5s var(--ease)}
   .contact a:hover{border-color:rgba(241,207,134,.5);transform:translateY(-4px)}
   .contact h3{font-size:1.5rem;margin:12px 0 8px}
+  .contact a.ph{display:inline;background:none;border:0;padding:0;border-radius:0;color:inherit}
+  .contact a.ph:hover{transform:none;color:var(--gold-2)}
   .contact p{color:var(--muted)}
   .contact .go{display:inline-block;margin-top:16px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2)}
   .hours{list-style:none;margin-top:6px}
@@ -499,9 +501,12 @@
         <ul class="hours"><li>Lun – Sáb <b>09:00 – 19:00</b></li><li>Domingo <b>Con cita previa</b></li></ul>
         <p style="margin-top:10px;font-size:.9rem">De lunes a sábado, con o sin cita previa.</p>
       </div>
-      <a class="reveal" style="--d:.2s" href="tel:+34747421853">
-        <p class="eyebrow">Habla con nosotros</p><h3>747 421 853</h3><p>Llamada o WhatsApp · @eclipseluxurysalon</p><span class="go">Llamar ahora →</span>
-      </a>
+      <div class="reveal" style="--d:.2s">
+        <p class="eyebrow">Habla con nosotros</p>
+        <h3><a class="ph" href="tel:+34747421853">747 421 853</a></h3><p>Móvil · llamada o WhatsApp</p>
+        <h3><a class="ph" href="tel:+34946295552">946 29 55 52</a></h3><p>Teléfono fijo</p>
+        <span class="go">Pulsa un número para llamar</span>
+      </div>
     </div>
   </div>
 </section>
@@ -512,6 +517,7 @@
     <div class="links">
       <a href="https://www.instagram.com/eclipseluxurysalon/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://wa.me/34747421853" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="tel:+34946295552">946 29 55 52</a>
       <a href="https://eclipsesalon.es/agenda">Acceso del salón</a>
     </div>
     <p>© <span id="y"></span> Eclipse Luxury Beauty Salon · Bilbao</p>
