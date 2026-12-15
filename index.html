@@ -160,7 +160,9 @@
   .slots .note{grid-column:1/-1;color:var(--muted);font-size:.9rem}
   .msg{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:.95rem;display:none}
   .msg.ok{display:block;background:rgba(216,173,92,.14);color:var(--gold-2)}
-  .msg.err{display:block;background:rgba(232,89,12,.16);color:#ffb08a}
+  .msg .cal{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.msg .cal a{padding:9px 14px;border:1px solid rgba(241,207,134,.45);border-radius:999px;color:var(--gold-2);font-size:.85rem}
+.msg.err{display:block;background:rgba(232,89,12,.16);color:#ffb08a}
   form.card .btn{width:100%;justify-content:center;margin-top:6px}
   form.card .btn:disabled{opacity:.6;cursor:wait}
   .fine{color:var(--muted);font-size:.82rem;margin-top:14px;text-align:center}
@@ -574,6 +576,28 @@ slots.addEventListener("click", e => {
   hour = b.textContent;
 });
 
+/* Recordatorio: la clienta guarda la cita en su calendario, con aviso el día antes y 2 horas antes */
+const ADDR = "Eclipse Luxury Beauty Salon, Av. Lehendakari Aguirre 11 (entrada por Av. Madariaga), 48014 Bilbao";
+function addReminder(service, day, time) {
+  const start = new Date(day + "T" + time), end = new Date(start.getTime() + 60 * 6e4);
+  const utc = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const title = "Cita en Eclipse: " + service;
+  const info = "Tu cita en Eclipse Luxury Beauty Salon. Si no puedes venir, avísanos por WhatsApp: +34 747 42 18 53";
+  const g = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) +
+    "&dates=" + utc(start) + "/" + utc(end) + "&details=" + encodeURIComponent(info) + "&location=" + encodeURIComponent(ADDR);
+  const esc = t => t.replace(/[\\,;]/g, m => "\\" + m);
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Eclipse//Cita//ES", "BEGIN:VEVENT",
+    "UID:" + utc(start) + "-" + Math.random().toString(36).slice(2) + "@eclipse", "DTSTAMP:" + utc(new Date()),
+    "DTSTART:" + utc(start), "DTEND:" + utc(end), "SUMMARY:" + esc(title), "DESCRIPTION:" + esc(info), "LOCATION:" + esc(ADDR),
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Mañana tienes cita en Eclipse", "END:VALARM",
+    "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:En 2 horas tienes cita en Eclipse", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const box = document.createElement("div"); box.className = "cal";
+  const a1 = document.createElement("a"); a1.href = g; a1.target = "_blank"; a1.rel = "noopener"; a1.textContent = "Recordármelo en Google Calendar";
+  const a2 = document.createElement("a"); a2.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a2.download = "cita-eclipse.ics"; a2.textContent = "Recordármelo en iPhone / Outlook";
+  box.append(a1, a2); msg.append(document.createElement("br"), "¿Quieres un recordatorio? Guárdala en tu calendario:", box);
+}
+
 /* Envío: guarda en la agenda y abre WhatsApp */
 const form = document.getElementById("book"), msg = document.getElementById("msg"), send = document.getElementById("send");
 const say = (t, ok) => { msg.textContent = t; msg.className = "msg " + (ok ? "ok" : "err"); };
@@ -598,6 +622,7 @@ form.addEventListener("submit", e => {
   } catch (err) {}
   const url = waLink(text);
   say("Abriendo WhatsApp… Pulsa Enviar para confirmar tu cita.", true);
+  addReminder(f.service, f.date, hour);
   form.reset(); renderSlots();
   if (MOBILE || !window.open(url, "_blank", "noopener")) location.href = url;
 });
