@@ -116,7 +116,8 @@ $("lf").addEventListener("submit", async e => {
 $("first").addEventListener("click", async () => {
   const pass = $("pin").value;
   if (pass.length < 6) { $("lerr").textContent = "La clave debe tener al menos 6 números."; return; }
-  if (!confirm("¿Activar el acceso del salón con esta clave? Solo se hace una vez.")) return;
+  const fb = $("first");
+  if (!fb.dataset.sure) { fb.dataset.sure = "1"; fb.textContent = "Pulsa otra vez para activar"; return; }
   const {ok, j} = await auth("signup", pass);
   if (ok) return enter(j.access_token);
   $("lerr").textContent = /registered|exists/i.test(j.msg || j.error_description || "") ? "El acceso ya está activado: la clave no es esa." : "No se pudo activar: " + (j.msg || j.error_description || j.error || ("error " + j.code));
@@ -177,7 +178,7 @@ function render(){
 $("list").addEventListener("click", async e => {
   const b = e.target.closest("button[data-id]"); if (!b) return;
   const id = encodeURIComponent(b.dataset.id), a = b.dataset.a;
-  if (a === "delete") { if (!confirm("¿Borrar esta cita? No se puede deshacer.")) return; await api("?id=eq." + id, {method:"DELETE"}); }
+  if (a === "delete") { if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; return; } await api("?id=eq." + id, {method:"DELETE"}); }
   else await api("?id=eq." + id, {method:"PATCH", body:JSON.stringify({status:a})});
   load();
 });
