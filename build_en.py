@@ -176,9 +176,38 @@ T.update({
 "Sí, te atendemos en español y en inglés. También tienes la web en inglés.":"Yes, we look after you in Spanish and English. This website is also in English.",
 })
 
+# SEO: zona y palabras clave
+T.update({
+"Tu salón en Deusto":"Your salon in Deusto","Peluquería y barbería":"Hair salon &amp; barber","en Bilbao":"in Bilbao",
+"Eclipse es una peluquería unisex en Deusto, Bilbao, a unos minutos del metro de Deusto, de la Universidad de Deusto y de San Ignacio. Vienen clientas y clientes de Deusto, Ibarrekolanda, Sarriko, Zorrotzaurre, Abando y todo Bilbao.":
+ "Eclipse is a unisex hair salon in Deusto, Bilbao, a few minutes from Deusto metro, the University of Deusto and San Ignacio. Clients come from Deusto, Ibarrekolanda, Sarriko, Zorrotzaurre, Abando and all over Bilbao. English-speaking staff welcome students, expats and visitors.",
+"Somos especialistas en mechas, balayage y babylights, tintes veganos, corrección de color, alisado con keratina, botox capilar y cortes de mujer, hombre y niños. En la barbería hacemos degradados, cortes a tijera y arreglo de barba a navaja.":
+ "We specialise in highlights, balayage and babylights, vegan hair colour, colour correction, keratin straightening, hair botox and haircuts for women, men and kids. In the barber shop we do fades, scissor cuts and straight-razor beard trims.",
+"En estética: uñas semipermanentes, manicura rusa, softgel, pedicura, extensiones de pestañas pelo a pelo, depilación con cera, limpieza facial y maquillaje para eventos y novias.":
+ "Beauty: gel nails, Russian manicure, softgel, pedicure, classic lash extensions, waxing, facials and make-up for events and brides.",
+"Peluquería en Deusto":"Hair salon Deusto","Peluquería unisex Bilbao":"Unisex hairdresser Bilbao","Barbería en Deusto":"Barber Deusto",
+"Balayage Bilbao":"Balayage Bilbao","Keratina Bilbao":"Keratin treatment Bilbao","Uñas semipermanentes Bilbao":"Gel nails Bilbao",
+"Pedicura Bilbao":"Pedicure Bilbao","Pestañas pelo a pelo Bilbao":"Lash extensions Bilbao","Depilación con cera Bilbao":"Waxing Bilbao",
+"Maquillaje de novia Bilbao":"Bridal make-up Bilbao",
+"¿Hacéis alisado con keratina en Bilbao?":"Do you do keratin straightening in Bilbao?",
+"Sí. Hacemos alisados con keratina y tratamientos antifrizz de base natural desde 200,00 €, para un pelo liso, con movimiento y brillo.":
+ "Yes. We do keratin straightening and natural anti-frizz treatments from €200.00, for smooth hair with movement and shine.",
+"¿Hacéis uñas semipermanentes y pedicura?":"Do you do gel nails and pedicures?",
+"Sí: manicura semipermanente, manicura rusa, softgel y pedicura con esmaltado normal o semipermanente. Ahora tenemos oferta de apertura en uñas desde 15 €.":
+ "Yes: gel manicure, Russian manicure, softgel and pedicure with regular or gel polish. We currently have a nail opening offer from €15.",
+})
+ATTR.update({
+"Balayage y melena con ondas en peluquería de Deusto, Bilbao":"Balayage and wavy hair at a hair salon in Deusto, Bilbao",
+"Corte y peinado de mujer en Eclipse, peluquería en Bilbao":"Women's cut and style at Eclipse hair salon in Bilbao",
+"Uñas semipermanentes en negro y carey, manicura en Bilbao":"Black and tortoiseshell gel nails, manicure in Bilbao",
+"Barbería en Deusto: perfilado de barba a navaja":"Barber in Deusto: straight-razor beard shaping",
+"Interior de Eclipse Luxury Beauty Salon, salón de belleza en Deusto":"Inside Eclipse Luxury Beauty Salon, beauty salon in Deusto",
+"Salón de belleza Eclipse en Bilbao":"Eclipse beauty salon in Bilbao","Barbería premium en Bilbao":"Premium barber in Bilbao",
+})
+
 HEAD_EN = {
 "title":"Eclipse Luxury Beauty Salon · Hair salon, barber &amp; beauty in Bilbao (Deusto)",
-"desc":"English-friendly unisex salon in Deusto, Bilbao: colour &amp; balayage, haircuts, hair botox, barber, lash extensions, manicure, pedicure, waxing and facials. Book online.",
+"desc":"English-speaking hair salon and barber in Deusto, Bilbao: balayage, highlights, keratin, haircuts, gel nails, pedicure, lash extensions and waxing. Book on WhatsApp.",
 "ogt":"Eclipse Luxury Beauty Salon · Hair &amp; beauty salon in Bilbao","ogd":"Hair · Barber · Beauty · Spa in Deusto, Bilbao. Book your appointment.",
 }
 
