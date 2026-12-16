@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Citas · Eclipse</title>
+<link rel="icon" href="../assets/logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0c0a08;--ink-2:#14110d;--ink-3:#1c1813;--line:rgba(232,200,140,.16);--ivory:#f4ecdf;--muted:#b3a691;--gold:#d8ad5c;--gold-2:#f1cf86;--ember:#e8590c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--ivory);font-family:Figtree,system-ui,sans-serif;line-height:1.5;min-height:100vh}
+  button,input{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+  .wrap{width:min(960px,92vw);margin:0 auto;padding:28px 0 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+  header img{height:52px}
+  h1{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(2rem,5vw,2.8rem)}
+  h1 em{color:var(--gold-2)}
+  .btn{border:0;border-radius:999px;padding:.8em 1.4em;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--ink)}
+  .btn.line{background:none;border:1px solid var(--line);color:var(--muted)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  /* Acceso */
+  #login{max-width:380px;margin:12vh auto 0;text-align:center}
+  #login img{height:84px;margin:0 auto 18px;display:block}
+  #login p{color:var(--muted);margin:8px 0 24px}
+  #login input{width:100%;text-align:center;letter-spacing:.5em;font-size:1.6rem;background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:.6em;margin-bottom:14px}
+  #login input:focus{outline:none;border-color:var(--gold)}
+  #login .btn{width:100%}
+  .err{color:#ffb08a;margin-top:14px;min-height:1.4em}
+  #first{margin-top:10px;width:100%}
+  /* Agenda */
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tabs button{background:none;border:1px solid var(--line);border-radius:999px;padding:.55em 1.1em;font-size:.8rem;color:var(--muted);cursor:pointer}
+  .tabs button[aria-pressed="true"]{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+  .tabs b{font-weight:600;margin-left:.35em}
+  .day{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--gold-2);font-size:1.25rem;margin:26px 0 10px;text-transform:capitalize}
+  .card{display:grid;grid-template-columns:70px 1fr auto;gap:6px 16px;align-items:start;background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+  .card.cancelled{opacity:.5}
+  .time{font-family:"Bodoni Moda",serif;font-size:1.5rem;color:var(--gold-2);line-height:1}
+  .who{font-weight:600}
+  .svc{color:var(--ivory)}
+  .meta{color:var(--muted);font-size:.9rem}
+  .meta a{color:var(--gold-2);text-decoration:none}
+  .notes{grid-column:2/-1;color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+  .st{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.35em .8em;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .st.confirmed{background:var(--gold-2);color:var(--ink);border-color:var(--gold-2)}
+  .acts{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .acts button{background:none;border:1px solid var(--line);border-radius:999px;padding:.4em .9em;font-size:.75rem;color:var(--ivory);cursor:pointer}
+  .acts button:hover{border-color:var(--gold-2)}
+  .empty{color:var(--muted);text-align:center;padding:60px 0}
+  @media (max-width:560px){.card{grid-template-columns:58px 1fr}.card .st{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section id="login">
+    <img src="../assets/logo.webp" alt="Eclipse Luxury Beauty Salon">
+    <h1>Citas del <em>salón</em></h1>
+    <p>Introduce la clave del salón.</p>
+    <form id="lf">
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Clave" required>
+      <button class="btn" id="go">Entrar</button>
+      <button class="btn line" type="button" id="first" hidden>Primera vez: activar con esta clave</button>
+      <p class="err" id="lerr" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="agenda" hidden>
+    <header>
+      <img src="../assets/logo.webp" alt="Eclipse">
+      <div style="display:flex;gap:8px">
+        <button class="btn line" id="reload">Actualizar</button>
+        <button class="btn line" id="out">Salir</button>
+      </div>
+    </header>
+    <div class="bar">
+      <h1>Citas</h1>
+      <div class="tabs" id="tabs">
+        <button data-f="today" aria-pressed="false">Hoy<b id="n-today"></b></button>
+        <button data-f="next" aria-pressed="true">Próximas<b id="n-next"></b></button>
+        <button data-f="past" aria-pressed="false">Pasadas<b id="n-past"></b></button>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+</main>
+<script>
+const SB = "https://ahncohxdxpcmfdbtfpoo.supabase.co";
+const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFobmNvaHhkeHBjbWZkYnRmcG9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4ODgwMDQsImV4cCI6MjA5NTQ2NDAwNH0.mV5lFmqiDcmO_dy0Dn0p1RsUxox6AxyCuskpEuli6aY";
+const EMAIL = "citas@eclipsesalon.es";   /* cuenta fija del salón; solo hace falta la clave */
+const $ = id => document.getElementById(id);
+let tok = sessionStorage.getItem("eclipse-citas"), rows = [], filt = "next";
+
+async function auth(path, pass){
+  const r = await fetch(SB + "/auth/v1/" + path, {method:"POST", headers:{apikey:KEY, "Content-Type":"application/json"}, body:JSON.stringify({email:EMAIL, password:pass})});
+  const j = await r.json().catch(()=>({}));
+  return {ok:r.ok && j.access_token, j};
+}
+function enter(t){ tok = t; sessionStorage.setItem("eclipse-citas", t); $("login").hidden = true; $("agenda").hidden = false; load(); }
+
+$("lf").addEventListener("submit", async e => {
+  e.preventDefault(); $("lerr").textContent = ""; $("go").disabled = true;
+  const {ok, j} = await auth("token?grant_type=password", $("pin").value);
+  $("go").disabled = false;
+  if (ok) return enter(j.access_token);
+  $("lerr").textContent = "Clave incorrecta.";
+  if (/invalid/i.test(j.error_description || j.msg || "")) $("first").hidden = false;
+});
+$("first").addEventListener("click", async () => {
+  const pass = $("pin").value;
+  if (pass.length < 6) { $("lerr").textContent = "La clave debe tener al menos 6 números."; return; }
+  if (!confirm("¿Activar el acceso del salón con esta clave? Solo se hace una vez.")) return;
+  const {ok, j} = await auth("signup", pass);
+  if (ok) return enter(j.access_token);
+  $("lerr").textContent = /registered|exists/i.test(j.msg || j.error_description || "") ? "El acceso ya está activado: la clave no es esa." : "No se pudo activar. Inténtalo de nuevo.";
+});
+
+async function api(q, opt = {}){
+  const r = await fetch(SB + "/rest/v1/appointments" + q, {...opt, headers:{apikey:KEY, Authorization:"Bearer " + tok, "Content-Type":"application/json", ...(opt.headers||{})}});
+  if (r.status === 401) { logout(); throw new Error("401"); }
+  return r;
+}
+async function load(){
+  $("list").innerHTML = '<p class="empty">Cargando…</p>';
+  try {
+    const r = await api("?select=*&order=appointment_date.asc,appointment_time.asc");
+    rows = await r.json(); render();
+  } catch(e) { if (e.message !== "401") $("list").innerHTML = '<p class="empty">No se pudieron cargar las citas.</p>'; }
+}
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  const today = iso(new Date());
+  const groups = {today: rows.filter(r => r.appointment_date === today), next: rows.filter(r => r.appointment_date >= today), past: rows.filter(r => r.appointment_date < today).reverse()};
+  for (const k in groups) $("n-" + k).textContent = groups[k].length;
+  const list = groups[filt];
+  if (!list.length) { $("list").innerHTML = '<p class="empty">No hay citas aquí.</p>'; return; }
+  let html = "", last = "";
+  for (const r of list) {
+    if (r.appointment_date !== last) {
+      last = r.appointment_date;
+      html += `<h2 class="day">${new Date(last + "T12:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}</h2>`;
+    }
+    const tel = String(r.phone || "").replace(/\D/g, ""), wa = tel.length === 9 ? "34" + tel : tel;
+    const st = r.status || "pending";
+    html += `<article class="card ${esc(st)}">
+      <div class="time">${esc(String(r.appointment_time || "").slice(0,5))}</div>
+      <div><div class="who">${esc(r.name)}</div><div class="svc">${esc(r.service)}</div>
+        <div class="meta">${tel ? `<a href="tel:+${wa}">${esc(r.phone)}</a> · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</div></div>
+      <span class="st ${esc(st)}">${st === "confirmed" ? "Confirmada" : st === "cancelled" ? "Cancelada" : "Pendiente"}</span>
+      ${r.notes ? `<div class="notes">${esc(r.notes)}</div>` : ""}
+      <div class="acts">
+        ${st !== "confirmed" ? `<button data-id="${esc(r.id)}" data-a="confirmed">Confirmar</button>` : ""}
+        ${st !== "cancelled" ? `<button data-id="${esc(r.id)}" data-a="cancelled">Cancelar</button>` : ""}
+        <button data-id="${esc(r.id)}" data-a="delete">Borrar</button>
+      </div>
+    </article>`;
+  }
+  $("list").innerHTML = html;
+}
+$("list").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  const id = encodeURIComponent(b.dataset.id), a = b.dataset.a;
+  if (a === "delete") { if (!confirm("¿Borrar esta cita? No se puede deshacer.")) return; await api("?id=eq." + id, {method:"DELETE"}); }
+  else await api("?id=eq." + id, {method:"PATCH", body:JSON.stringify({status:a})});
+  load();
+});
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filt = b.dataset.f; [...$("tabs").children].forEach(x => x.setAttribute("aria-pressed", x === b)); render();
+});
+$("reload").onclick = load;
+function logout(){ sessionStorage.removeItem("eclipse-citas"); tok = null; $("agenda").hidden = true; $("login").hidden = false; $("pin").value = ""; }
+$("out").onclick = logout;
+if (tok) enter(tok);
+</script>
+</body>
+</html>
