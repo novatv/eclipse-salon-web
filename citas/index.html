@@ -117,7 +117,7 @@ $("first").addEventListener("click", async () => {
   if (!confirm("¿Activar el acceso del salón con esta clave? Solo se hace una vez.")) return;
   const {ok, j} = await auth("signup", pass);
   if (ok) return enter(j.access_token);
-  $("lerr").textContent = /registered|exists/i.test(j.msg || j.error_description || "") ? "El acceso ya está activado: la clave no es esa." : "No se pudo activar. Inténtalo de nuevo.";
+  $("lerr").textContent = /registered|exists/i.test(j.msg || j.error_description || "") ? "El acceso ya está activado: la clave no es esa." : "No se pudo activar: " + (j.msg || j.error_description || j.error || ("error " + j.code));
 });
 
 async function api(q, opt = {}){
