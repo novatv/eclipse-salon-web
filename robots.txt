@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /citas/
+
+Sitemap: https://eclipsesalon.es/sitemap.xml
