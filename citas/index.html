@@ -97,7 +97,7 @@ const $ = id => document.getElementById(id);
 let tok = sessionStorage.getItem("eclipse-citas"), rows = [], filt = "next";
 
 async function auth(path, pass){
-  const r = await fetch(SB + "/auth/v1/" + path, {method:"POST", headers:{apikey:KEY, "Content-Type":"application/json"}, body:JSON.stringify({email:EMAIL, password:pass})});
+  const r = await fetch(SB + "/auth/v1/" + path, {method:"POST", headers:{apikey:KEY, "Content-Type":"application/json"}, body:JSON.stringify({email:EMAIL, password:"Eclipse·" + pass + "·Deusto·Bilbao"})});
   const j = await r.json().catch(()=>({}));
   return {ok:r.ok && j.access_token, j};
 }
@@ -108,7 +108,7 @@ $("lf").addEventListener("submit", async e => {
   const {ok, j} = await auth("token?grant_type=password", $("pin").value);
   $("go").disabled = false;
   if (ok) return enter(j.access_token);
-  $("lerr").textContent = "Clave incorrecta.";
+  $("lerr").textContent = "Clave incorrecta. Si es la primera vez, pulsa el botón de abajo.";
   if (/invalid/i.test(j.error_description || j.msg || "")) $("first").hidden = false;
 });
 $("first").addEventListener("click", async () => {
