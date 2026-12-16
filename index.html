@@ -91,6 +91,18 @@
   .orb .ring{animation:spin 26s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .slides{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--ink-3)}
+  /* Efecto eclipse: la luna pasa por delante, aparece la corona y el destello */
+  .corona{position:absolute;inset:-9%;border-radius:50%;z-index:0;pointer-events:none;opacity:.3;
+    background:radial-gradient(circle,transparent 54%,rgba(255,226,160,.85) 55.5%,rgba(241,207,134,.45) 59%,rgba(232,89,12,.18) 66%,transparent 74%);
+    animation:corona 16s var(--ease) infinite}
+  .slides{z-index:1}
+  .eclipse-moon{position:absolute;inset:-1px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#1a1611,#050403 70%);z-index:3;transform:translateX(-104%);animation:moon 16s cubic-bezier(.45,.05,.55,.95) infinite}
+  .diamond{position:absolute;z-index:4;width:14px;height:14px;top:11%;right:15%;border-radius:50%;background:#fffaf0;opacity:0;pointer-events:none;animation:diamond 16s ease-out infinite}
+  .diamond::before,.diamond::after{content:"";position:absolute;left:50%;top:50%;width:110px;height:2px;background:linear-gradient(90deg,transparent,#fff3d6,transparent);transform:translate(-50%,-50%)}
+  .diamond::after{transform:translate(-50%,-50%) rotate(90deg);width:70px}
+  @keyframes moon{0%,4%{transform:translateX(-104%)}22%,30%{transform:translateX(0)}48%,100%{transform:translateX(104%)}}
+  @keyframes corona{0%,10%{opacity:.3;transform:scale(1)}22%,30%{opacity:1;transform:scale(1.04)}44%,100%{opacity:.3;transform:scale(1)}}
+  @keyframes diamond{0%,29%{opacity:0;transform:scale(.3)}31%{opacity:1;transform:scale(1.15)}36%{opacity:.9;transform:scale(1)}42%,100%{opacity:0;transform:scale(.4)}}
   .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--ease)}
   .slide.on{opacity:1}
   .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s linear}
@@ -295,8 +307,11 @@
       </div>
     </div>
     <div class="orb" role="region" aria-roledescription="carrusel" aria-label="Nuestros servicios">
+      <span class="corona" aria-hidden="true"></span>
       <span class="ring" aria-hidden="true"></span>
+      <span class="diamond" aria-hidden="true"></span>
       <div class="slides">
+        <span class="eclipse-moon" aria-hidden="true"></span>
         <figure class="slide on"><img src="assets/color.webp" alt="Melena castaña con ondas y brillo" fetchpriority="high"></figure>
         <figure class="slide"><img src="assets/styling.webp" alt="Corte de pelo en el salón" loading="lazy"></figure>
         <figure class="slide"><img src="assets/nails.webp" alt="Manicura semipermanente en negro y carey" loading="lazy"></figure>
