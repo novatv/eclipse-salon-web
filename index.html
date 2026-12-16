@@ -83,7 +83,9 @@
   .hero::before{content:"";position:absolute;z-index:-1;width:900px;height:900px;right:-260px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.16),rgba(216,173,92,.08) 40%,transparent 68%)}
   .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
   .hero .orb{margin-bottom:70px}
-  .hero h1{font-size:clamp(3.2rem,7.4vw,6.8rem);margin:.28em 0 .3em}
+  .hero .hero-title{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02;font-size:clamp(3.2rem,7.4vw,6.8rem);margin:.28em 0 .3em}
+  .hero-title em{font-style:italic;color:var(--gold-2)}
+  .hero h1.eyebrow{font-family:var(--sans);font-size:.72rem;line-height:1.6;letter-spacing:.32em;font-weight:500}
   .hero .lead{margin-bottom:36px}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
   .facts{display:flex;gap:38px;margin-top:54px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
@@ -243,6 +245,13 @@
   .hero-chip:hover{border-color:var(--gold-2)}
   @media (max-width:920px){.offer .wrap{grid-template-columns:1fr;gap:40px}}
 
+  .faq-list{margin-top:34px;border-top:1px solid var(--line);max-width:860px}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-item summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;position:relative;font-family:var(--serif);font-size:1.35rem}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";position:absolute;right:6px;top:18px;font-size:1.6rem;color:var(--gold);transition:transform .3s}
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item p{color:var(--muted);padding:0 0 22px;max-width:720px}
   footer{border-top:1px solid var(--line);padding:50px 0 34px;color:var(--muted);font-size:.86rem}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
   footer img{height:64px;width:auto}
@@ -273,6 +282,7 @@
     .reveal{opacity:1;transform:none}
   }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Dónde está Eclipse, la peluquería en Deusto?", "acceptedAnswer": {"@type": "Answer", "text": "En Av. Lehendakari Aguirre 11, con entrada por Av. Madariaga (48014 Deusto, Bilbao), en los bajos del edificio azul junto al bar KuKu. A unos minutos del metro de Deusto y de la Universidad de Deusto."}}, {"@type": "Question", "name": "¿Necesito cita previa?", "acceptedAnswer": {"@type": "Answer", "text": "De lunes a sábado, de 09:00 a 19:00, atendemos con o sin cita. Los domingos, solo con cita previa. Puedes reservar en esta web en un minuto o por WhatsApp al 747 421 853."}}, {"@type": "Question", "name": "¿Cuánto cuesta un corte de pelo en Eclipse?", "acceptedAnswer": {"@type": "Answer", "text": "El corte de mujer está desde 21,90 €, el corte de caballero desde 14,90 € (incluye lavado y bebida) y el corte de niños desde 6,00 €. Tienes todas las tarifas arriba, en «Precios claros»."}}, {"@type": "Question", "name": "¿Hacéis balayage, mechas y corrección de color?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Hacemos babylights, balayage, mechas, matiz y corrección de color con tintes que cuidan el cabello. El tinte completo está desde 39,00 € y el balayage cuesta 150,00 €."}}, {"@type": "Question", "name": "¿Tenéis barbería?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, Eclipse es un salón unisex con barbería: cortes clásicos y degradados, perfilado de barba y afeitado a navaja."}}, {"@type": "Question", "name": "¿Hacéis uñas, pestañas y depilación?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: manicura y pedicura semipermanente, softgel, extensiones de pestañas pelo a pelo, depilación con cera, faciales y maquillaje."}}, {"@type": "Question", "name": "¿Habláis inglés?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, te atendemos en español y en inglés. También tienes la web en inglés."}}]}</script>
 </head>
 <body>
 
@@ -297,8 +307,8 @@
   <div class="wrap">
     <div>
       <a href="#oferta" class="hero-chip">💅 Oferta de apertura en uñas · desde 15€ →</a>
-      <p class="eyebrow">Hair · Barber · Beauty · Spa — Deusto, Bilbao</p>
-      <h1>Tu cabello,<br>tu <em>mejor accesorio.</em></h1>
+      <h1 class="eyebrow">Peluquería, barbería y estética en Deusto, Bilbao</h1>
+      <p class="hero-title">Tu cabello,<br>tu <em>mejor accesorio.</em></p>
       <p class="lead">Salón unisex de belleza y bienestar personalizado. Color que cuida, barbería premium y rituales de estética, todo bajo la firma Eclipse.</p>
       <div class="cta">
         <a href="#reserva" class="btn btn-gold">Reservar cita →</a>
@@ -508,6 +518,22 @@
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
       <p class="fine">Se abre WhatsApp con tu cita escrita: solo tienes que pulsar Enviar. En el ordenador se abre WhatsApp Web, sin instalar nada. Usamos tus datos solo para gestionar la cita.</p>
     </form>
+  </div>
+</section>
+
+<section id="preguntas" class="faq">
+  <div class="wrap">
+    <p class="eyebrow reveal">Preguntas frecuentes</p>
+    <h2 class="reveal" style="--d:.08s">Lo que nos <em>preguntáis</em></h2>
+    <div class="faq-list reveal" style="--d:.16s">
+      <details class="faq-item"><summary>¿Dónde está Eclipse, la peluquería en Deusto?</summary><p>En Av. Lehendakari Aguirre 11, con entrada por Av. Madariaga (48014 Deusto, Bilbao), en los bajos del edificio azul junto al bar KuKu. A unos minutos del metro de Deusto y de la Universidad de Deusto.</p></details>
+      <details class="faq-item"><summary>¿Necesito cita previa?</summary><p>De lunes a sábado, de 09:00 a 19:00, atendemos con o sin cita. Los domingos, solo con cita previa. Puedes reservar en esta web en un minuto o por WhatsApp al 747 421 853.</p></details>
+      <details class="faq-item"><summary>¿Cuánto cuesta un corte de pelo en Eclipse?</summary><p>El corte de mujer está desde 21,90 €, el corte de caballero desde 14,90 € (incluye lavado y bebida) y el corte de niños desde 6,00 €. Tienes todas las tarifas arriba, en «Precios claros».</p></details>
+      <details class="faq-item"><summary>¿Hacéis balayage, mechas y corrección de color?</summary><p>Sí. Hacemos babylights, balayage, mechas, matiz y corrección de color con tintes que cuidan el cabello. El tinte completo está desde 39,00 € y el balayage cuesta 150,00 €.</p></details>
+      <details class="faq-item"><summary>¿Tenéis barbería?</summary><p>Sí, Eclipse es un salón unisex con barbería: cortes clásicos y degradados, perfilado de barba y afeitado a navaja.</p></details>
+      <details class="faq-item"><summary>¿Hacéis uñas, pestañas y depilación?</summary><p>Sí: manicura y pedicura semipermanente, softgel, extensiones de pestañas pelo a pelo, depilación con cera, faciales y maquillaje.</p></details>
+      <details class="faq-item"><summary>¿Habláis inglés?</summary><p>Sí, te atendemos en español y en inglés. También tienes la web en inglés.</p></details>
+    </div>
   </div>
 </section>
 

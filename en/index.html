@@ -83,7 +83,9 @@
   .hero::before{content:"";position:absolute;z-index:-1;width:900px;height:900px;right:-260px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.16),rgba(216,173,92,.08) 40%,transparent 68%)}
   .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
   .hero .orb{margin-bottom:70px}
-  .hero h1{font-size:clamp(3.2rem,7.4vw,6.8rem);margin:.28em 0 .3em}
+  .hero .hero-title{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02;font-size:clamp(3.2rem,7.4vw,6.8rem);margin:.28em 0 .3em}
+  .hero-title em{font-style:italic;color:var(--gold-2)}
+  .hero h1.eyebrow{font-family:var(--sans);font-size:.72rem;line-height:1.6;letter-spacing:.32em;font-weight:500}
   .hero .lead{margin-bottom:36px}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
   .facts{display:flex;gap:38px;margin-top:54px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
@@ -243,6 +245,13 @@
   .hero-chip:hover{border-color:var(--gold-2)}
   @media (max-width:920px){.offer .wrap{grid-template-columns:1fr;gap:40px}}
 
+  .faq-list{margin-top:34px;border-top:1px solid var(--line);max-width:860px}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-item summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;position:relative;font-family:var(--serif);font-size:1.35rem}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";position:absolute;right:6px;top:18px;font-size:1.6rem;color:var(--gold);transition:transform .3s}
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item p{color:var(--muted);padding:0 0 22px;max-width:720px}
   footer{border-top:1px solid var(--line);padding:50px 0 34px;color:var(--muted);font-size:.86rem}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
   footer img{height:64px;width:auto}
@@ -273,6 +282,7 @@
     .reveal{opacity:1;transform:none}
   }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is Eclipse hair salon in Deusto?", "acceptedAnswer": {"@type": "Answer", "text": "At Av. Lehendakari Aguirre 11, entrance on Av. Madariaga (48014 Deusto, Bilbao), on the ground floor of the blue building next to KuKu bar. A few minutes from Deusto metro and the University of Deusto."}}, {"@type": "Question", "name": "Do I need an appointment?", "acceptedAnswer": {"@type": "Answer", "text": "Monday to Saturday, 09:00 to 19:00, walk-ins are welcome. On Sundays, by appointment only. Book on this website in a minute or on WhatsApp at +34 747 421 853."}}, {"@type": "Question", "name": "How much is a haircut at Eclipse?", "acceptedAnswer": {"@type": "Answer", "text": "Women's cuts start at €21.90, men's cuts at €14.90 (wash and drink included) and kids' cuts at €6.00. All prices are listed above under «Clear prices»."}}, {"@type": "Question", "name": "Do you do balayage, highlights and colour correction?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do babylights, balayage, highlights, toner and colour correction with hair-friendly dyes. Full colour starts at €39.00 and balayage is €150.00."}}, {"@type": "Question", "name": "Do you have a barber?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Eclipse is a unisex salon with a barber: classic cuts and fades, beard shaping and straight-razor shaves."}}, {"@type": "Question", "name": "Do you do nails, lashes and waxing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: gel manicure and pedicure, softgel, classic lash extensions, waxing, facials and make-up."}}, {"@type": "Question", "name": "Do you speak English?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, we look after you in Spanish and English. This website is also in English."}}]}</script>
 </head>
 <body>
 
@@ -297,8 +307,8 @@
   <div class="wrap">
     <div>
       <a href="#oferta" class="hero-chip">💅 Nail opening offer · from €15 →</a>
-      <p class="eyebrow">Hair · Barber · Beauty · Spa — Deusto, Bilbao</p>
-      <h1>Your hair,<br>your <em>best accessory.</em></h1>
+      <h1 class="eyebrow">Hair salon, barber &amp; beauty in Deusto, Bilbao</h1>
+      <p class="hero-title">Your hair,<br>your <em>best accessory.</em></p>
       <p class="lead">A unisex beauty and wellbeing salon in Bilbao. Colour that cares, a premium barber and beauty rituals, all under the Eclipse signature.</p>
       <div class="cta">
         <a href="#reserva" class="btn btn-gold">Book an appointment →</a>
@@ -508,6 +518,22 @@
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
       <p class="fine">WhatsApp opens with your booking already written: just press Send. On a computer it opens WhatsApp Web, nothing to install. We only use your details to manage your appointment.</p>
     </form>
+  </div>
+</section>
+
+<section id="preguntas" class="faq">
+  <div class="wrap">
+    <p class="eyebrow reveal">FAQ</p>
+    <h2 class="reveal" style="--d:.08s">What you <em>ask us</em></h2>
+    <div class="faq-list reveal" style="--d:.16s">
+      <details class="faq-item"><summary>Where is Eclipse hair salon in Deusto?</summary><p>At Av. Lehendakari Aguirre 11, entrance on Av. Madariaga (48014 Deusto, Bilbao), on the ground floor of the blue building next to KuKu bar. A few minutes from Deusto metro and the University of Deusto.</p></details>
+      <details class="faq-item"><summary>Do I need an appointment?</summary><p>Monday to Saturday, 09:00 to 19:00, walk-ins are welcome. On Sundays, by appointment only. Book on this website in a minute or on WhatsApp at +34 747 421 853.</p></details>
+      <details class="faq-item"><summary>How much is a haircut at Eclipse?</summary><p>Women's cuts start at €21.90, men's cuts at €14.90 (wash and drink included) and kids' cuts at €6.00. All prices are listed above under «Clear prices».</p></details>
+      <details class="faq-item"><summary>Do you do balayage, highlights and colour correction?</summary><p>Yes. We do babylights, balayage, highlights, toner and colour correction with hair-friendly dyes. Full colour starts at €39.00 and balayage is €150.00.</p></details>
+      <details class="faq-item"><summary>Do you have a barber?</summary><p>Yes, Eclipse is a unisex salon with a barber: classic cuts and fades, beard shaping and straight-razor shaves.</p></details>
+      <details class="faq-item"><summary>Do you do nails, lashes and waxing?</summary><p>Yes: gel manicure and pedicure, softgel, classic lash extensions, waxing, facials and make-up.</p></details>
+      <details class="faq-item"><summary>Do you speak English?</summary><p>Yes, we look after you in Spanish and English. This website is also in English.</p></details>
+    </div>
   </div>
 </section>
 

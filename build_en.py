@@ -149,6 +149,33 @@ JS = [
 ('"Color y balayage"','"Colour & balayage"'),('"Corte y peinado"','"Cut & style"'),
 ('"Foto "+','"Photo "+'),('"es-ES"','"en-GB"'),
 ]
+
+# SEO: h1 y preguntas frecuentes
+T.update({
+"Peluquería, barbería y estética en Deusto, Bilbao":"Hair salon, barber &amp; beauty in Deusto, Bilbao",
+"Preguntas frecuentes":"FAQ","Lo que nos":"What you","preguntáis":"ask us",
+"¿Dónde está Eclipse, la peluquería en Deusto?":"Where is Eclipse hair salon in Deusto?",
+"En Av. Lehendakari Aguirre 11, con entrada por Av. Madariaga (48014 Deusto, Bilbao), en los bajos del edificio azul junto al bar KuKu. A unos minutos del metro de Deusto y de la Universidad de Deusto.":
+ "At Av. Lehendakari Aguirre 11, entrance on Av. Madariaga (48014 Deusto, Bilbao), on the ground floor of the blue building next to KuKu bar. A few minutes from Deusto metro and the University of Deusto.",
+"¿Necesito cita previa?":"Do I need an appointment?",
+"De lunes a sábado, de 09:00 a 19:00, atendemos con o sin cita. Los domingos, solo con cita previa. Puedes reservar en esta web en un minuto o por WhatsApp al 747 421 853.":
+ "Monday to Saturday, 09:00 to 19:00, walk-ins are welcome. On Sundays, by appointment only. Book on this website in a minute or on WhatsApp at +34 747 421 853.",
+"¿Cuánto cuesta un corte de pelo en Eclipse?":"How much is a haircut at Eclipse?",
+"El corte de mujer está desde 21,90 €, el corte de caballero desde 14,90 € (incluye lavado y bebida) y el corte de niños desde 6,00 €. Tienes todas las tarifas arriba, en «Precios claros».":
+ "Women's cuts start at €21.90, men's cuts at €14.90 (wash and drink included) and kids' cuts at €6.00. All prices are listed above under «Clear prices».",
+"¿Hacéis balayage, mechas y corrección de color?":"Do you do balayage, highlights and colour correction?",
+"Sí. Hacemos babylights, balayage, mechas, matiz y corrección de color con tintes que cuidan el cabello. El tinte completo está desde 39,00 € y el balayage cuesta 150,00 €.":
+ "Yes. We do babylights, balayage, highlights, toner and colour correction with hair-friendly dyes. Full colour starts at €39.00 and balayage is €150.00.",
+"¿Tenéis barbería?":"Do you have a barber?",
+"Sí, Eclipse es un salón unisex con barbería: cortes clásicos y degradados, perfilado de barba y afeitado a navaja.":
+ "Yes, Eclipse is a unisex salon with a barber: classic cuts and fades, beard shaping and straight-razor shaves.",
+"¿Hacéis uñas, pestañas y depilación?":"Do you do nails, lashes and waxing?",
+"Sí: manicura y pedicura semipermanente, softgel, extensiones de pestañas pelo a pelo, depilación con cera, faciales y maquillaje.":
+ "Yes: gel manicure and pedicure, softgel, classic lash extensions, waxing, facials and make-up.",
+"¿Habláis inglés?":"Do you speak English?",
+"Sí, te atendemos en español y en inglés. También tienes la web en inglés.":"Yes, we look after you in Spanish and English. This website is also in English.",
+})
+
 HEAD_EN = {
 "title":"Eclipse Luxury Beauty Salon · Hair salon, barber &amp; beauty in Bilbao (Deusto)",
 "desc":"English-friendly unisex salon in Deusto, Bilbao: colour &amp; balayage, haircuts, hair botox, barber, lash extensions, manicure, pedicure, waxing and facials. Book online.",
@@ -187,6 +214,15 @@ def main():
     head = head.replace('content="es_ES"', 'content="en_GB"')
     head = head.replace('<link rel="canonical" href="https://eclipsesalon.es/">', '<link rel="canonical" href="https://eclipsesalon.es/en/">')
     head = head.replace('"url":"https://eclipsesalon.es/"', '"url":"https://eclipsesalon.es/en/"')
+    import json as _j
+    def ldfix(m):
+        d = _j.loads(m.group(1))
+        if d.get("@type") == "FAQPage":
+            for q in d["mainEntity"]:
+                q["name"] = html.unescape(T.get(q["name"], q["name"]))
+                q["acceptedAnswer"]["text"] = html.unescape(T.get(q["acceptedAnswer"]["text"], q["acceptedAnswer"]["text"]))
+        return '<script type="application/ld+json">' + _j.dumps(d, ensure_ascii=False) + "</script>"
+    head = re.sub(r'<script type="application/ld\+json">(\{"@context": "https://schema.org", "@type": "FAQPage".*?)</script>', ldfix, head, flags=re.S)
     out = head + "<body" + body
     out = out.replace('href="/en/" hreflang="en" class="lang">EN<', 'href="/" hreflang="es" class="lang">ES<')
     out = re.sub(r'(src|href)="assets/', r'\1="../assets/', out)
